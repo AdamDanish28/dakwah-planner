@@ -269,6 +269,82 @@ legend { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; colo
 .cal-ev b { font-size: 14px; } .cal-ev small { display: block; color: var(--muted); font-size: 12px; }
 @media (prefers-reduced-motion: reduce) { .tl-runner { transition: none; } .tl-item.hit .tl-card, .tl-item.hit .tl-dot::after { animation: none; } }
 
+/* editor: guided flow + chips */
+.field select { appearance: none; -webkit-appearance: none; padding-right: 36px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238a948e' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; }
+.opt { font-weight: 500; color: var(--muted); font-size: 12px; margin-left: 4px; }
+.big-input { font-size: 19px !important; font-weight: 600; padding: 13px 14px !important; }
+.q-label { display: block; font-size: 13px; font-weight: 700; color: var(--muted); margin: 18px 0 8px; }
+.chipset { display: flex; flex-wrap: wrap; gap: 8px; }
+.pick { display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 7px 14px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; position: relative; transition: border-color .15s, background .15s, transform .1s; }
+.pick:hover { border-color: color-mix(in srgb, var(--accent) 60%, var(--line)); }
+.pick:active { transform: scale(.97); }
+.pick small { font-weight: 500; color: var(--muted); font-size: 12px; }
+.pick .ic { width: 16px; height: 16px; }
+.pick[aria-pressed="true"], .pick.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 13%, var(--surface)); color: var(--accent); }
+.pick[aria-pressed="true"] small, .pick.on small { color: inherit; opacity: .8; }
+.pick.pop::after { content: "Popular"; position: absolute; top: -8px; right: 10px; font-size: 10px; font-weight: 800; letter-spacing: .04em; background: var(--gold); color: #fff; padding: 1px 6px; border-radius: 6px; }
+.pick-date input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+.pick-date input::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+.pick.st { flex-direction: column; align-items: flex-start; gap: 0; border-radius: 12px; padding: 7px 14px; line-height: 1.25; position: relative; }
+.pick.st .ic { position: absolute; top: 8px; right: 8px; width: 14px; height: 14px; }
+.pick.st[aria-pressed="true"] { padding-right: 28px; }
+.pick.st-planning[aria-pressed="true"] { border-color: var(--warn); color: var(--warn); background: color-mix(in srgb, var(--warn) 12%, var(--surface)); }
+.pick.st-done[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); background: color-mix(in srgb, var(--gold) 12%, var(--surface)); }
+.pick.st-cancelled[aria-pressed="true"] { border-color: var(--bad); color: var(--bad); background: color-mix(in srgb, var(--bad) 10%, var(--surface)); }
+.pick.st-idea[aria-pressed="true"] { border-color: var(--muted); color: var(--ink); background: var(--sunk); }
+.typepick button[aria-pressed="true"] { border-color: var(--c); color: var(--c); background: color-mix(in srgb, var(--c) 12%, var(--surface)); }
+.summary { display: flex; gap: 10px; align-items: flex-start; margin-top: 16px; padding: 12px 14px; border-radius: 12px; font-size: 14px; line-height: 1.45; background: color-mix(in srgb, var(--accent) 8%, var(--surface)); border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--line)); }
+.summary .ic { margin-top: 2px; color: var(--accent); }
+.summary small { color: var(--muted); }
+.summary.muted { background: var(--sunk); border-color: var(--line); } .summary.muted .ic { color: var(--muted); }
+.warnbox { background: color-mix(in srgb, var(--warn) 10%, var(--surface)); border-color: color-mix(in srgb, var(--warn) 45%, var(--line)); margin-top: 8px; } .warnbox .ic { color: var(--warn); }
+.stepper { list-style: none; display: flex; gap: 6px; margin: 12px 0 0; padding: 0; }
+.stepper li { flex: 1; min-width: 0; }
+.stepper button { width: 100%; border: 0; background: none; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 700; color: var(--muted); cursor: pointer; text-align: left; }
+.stepper button::before { content: ""; display: block; height: 5px; border-radius: 5px; background: var(--line); transition: background .3s; }
+.stepper button.done::before, .stepper button.cur::before { background: var(--accent); }
+.stepper button.cur { color: var(--ink); }
+.stepper button:disabled { cursor: default; }
+.stepper span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kick-step { display: none; }
+@media (max-width: 520px) { .stepper span { display: none; } .kick-step { display: inline; } .confirm-q { flex: 1 1 100%; } .tile { min-height: 0; padding: 12px; } .tile .ti { width: 36px; height: 36px; } .wz-q h3 { font-size: 23px; } }
+.wz { animation: wzIn .3s ease-out; }
+.wz.back { animation-name: wzBack; }
+@keyframes wzIn { from { opacity: 0; transform: translateX(22px); } to { opacity: 1; transform: none; } }
+@keyframes wzBack { from { opacity: 0; transform: translateX(-22px); } to { opacity: 1; transform: none; } }
+.wz-q h3 { font-family: var(--f-display); font-size: 26px; line-height: 1.15; margin: 4px 0 4px; }
+.wz-q p { margin: 0 0 16px; font-size: 14px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 10px; }
+.tile { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; text-align: left; min-height: 124px; padding: 14px; border: 1.5px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--ink); cursor: pointer; transition: transform .15s, border-color .15s, box-shadow .15s; }
+.tile:hover, .tile:focus-visible { transform: translateY(-2px); border-color: var(--c); box-shadow: var(--shadow); }
+.tile .ti { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: color-mix(in srgb, var(--c) 16%, transparent); color: var(--c); }
+.tile .ti .ic { width: 22px; height: 22px; }
+.tile b { font-size: 15px; } .tile small { color: var(--muted); font-size: 12.5px; line-height: 1.35; }
+.tile[aria-pressed="true"] { border-color: var(--c); box-shadow: 0 0 0 2px var(--c); }
+.wz-preview { position: relative; margin-top: 20px; padding: 18px; border-radius: 16px; background: var(--c); color: #fff; display: flex; flex-direction: column; gap: 4px; overflow: hidden; }
+.wz-preview::after { content: ""; position: absolute; inset: 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.12' stroke-width='1.4'%3E%3Crect x='20' y='20' width='24' height='24'/%3E%3Crect x='20' y='20' width='24' height='24' transform='rotate(45 32 32)'/%3E%3C/g%3E%3C/svg%3E"); pointer-events: none; }
+.wz-preview > * { position: relative; z-index: 1; }
+.wz-preview .lbl { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; opacity: .9; display: flex; align-items: center; gap: 6px; }
+.wz-preview .lbl .ic { width: 15px; height: 15px; }
+.wz-preview b { font-family: var(--f-display); font-size: 26px; line-height: 1.1; overflow-wrap: anywhere; }
+.wz-preview i { font-family: var(--f-display); opacity: .88; }
+.wz-preview small { font-size: 11px; opacity: .7; margin-top: 4px; }
+.wz-preview.big b { font-size: 30px; }
+.pv-edit { position: absolute; top: 12px; right: 12px; border: 1px solid rgba(255,255,255,.45); background: rgba(255,255,255,.12); color: #fff; border-radius: 8px; padding: 4px 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
+.review { margin-top: 10px; }
+.rv { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+.rv > .ic { color: var(--c); }
+.rv small { display: block; font-size: 12px; color: var(--muted); font-weight: 600; }
+.rv em { color: var(--muted); }
+details.exact summary { cursor: pointer; font-size: 13px; font-weight: 700; color: var(--accent); margin-top: 12px; }
+details.exact .tasks li { border: 0; padding: 4px 0; } details.exact .tasks .ic { color: var(--accent); width: 16px; height: 16px; margin-top: 2px; }
+.secnav { position: sticky; top: -16px; z-index: 5; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: -16px -18px 16px; padding: 10px 18px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.secnav button { flex: none; border: 1px solid var(--line); background: var(--paper); border-radius: 999px; padding: 5px 12px; font-size: 12.5px; font-weight: 700; color: var(--muted); cursor: pointer; }
+.secnav button:hover { color: var(--ink); border-color: var(--ink); }
+fieldset { scroll-margin-top: 56px; }
+.confirm-q { font-weight: 700; align-self: center; }
+@media (prefers-reduced-motion: reduce) { .wz, .wz.back { animation: none; } .tile, .pick { transition: none; } }
+
 /* report */
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
 .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; box-shadow: var(--shadow); }
@@ -679,7 +755,7 @@ document.addEventListener("click", e => {
   if (t.dataset.tlgo) return tlGo(t.dataset.tlgo);
   if (t.dataset.tlstep) return tlStep(+t.dataset.tlstep);
   if (t.dataset.tltoday != null) return tlToday();
-  if (t.dataset.newon) { const ev = newEvent("talk"); ev.date = t.dataset.newon; return openEditor(ev); }
+  if (t.dataset.newon) { const ev = newEvent("talk"); ev.date = t.dataset.newon; return openEditor(ev, null, { step: 0 }); }
   if (t.dataset.cmonth) { const [y, m] = tl.month.split("-").map(Number), d = new Date(y, m - 1 + +t.dataset.cmonth, 1); tl.month = `${d.getFullYear()}-${pad2(d.getMonth() + 1)}`; tl.day = ""; return redrawCal(); }
   if (t.dataset.cday) {
     tl.day = t.dataset.cday; redrawCal();
@@ -770,88 +846,288 @@ function icsFile(ev) {
 }
 const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 50) || "programme";
 
-/* ---------- programme editor ---------- */
-let draft = null, draftIsNew = false;
-function openEditor(ev, focus) {
-  draftIsNew = !state.events.some(e => e.id === ev.id);
-  draft = JSON.parse(JSON.stringify(ev));
-  const root = $("#modal-root"), lastFocus = document.activeElement;
-  root.innerHTML = `<div class="scrim" id="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="e-title">
-    <div class="sheet-head"><div><div class="kick">${draftIsNew ? "New programme" : "Programme"}</div><h2 id="e-title">${esc(draft.title || "Untitled programme")}</h2></div><button class="x" type="button" id="e-close" aria-label="Close">×</button></div>
-    <div class="sheet-body" id="e-body"></div>
-    <div class="sheet-foot"><button class="btn primary" type="button" id="e-save">${icon("check")}Save</button>
-      ${draftIsNew ? "" : `<button class="btn" type="button" id="e-poster">${icon("image")}Poster</button><button class="btn" type="button" id="e-copy">${icon("copy")}Announcement</button><button class="btn" type="button" id="e-dup">Duplicate</button>`}
-      <div class="spacer"></div>${draftIsNew ? "" : `<button class="btn danger" type="button" id="e-del">Delete</button>`}</div>
-  </div></div>`;
-  const close = () => { root.innerHTML = ""; draft = null; document.removeEventListener("keydown", onKey); if (lastFocus && lastFocus.focus) lastFocus.focus(); };
-  const onKey = e => { if (e.key === "Escape") close(); if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) save(); };
-  document.addEventListener("keydown", onKey);
-  $("#e-close").onclick = close;
-  $("#scrim").addEventListener("mousedown", e => { if (e.target.id === "scrim") close(); });
-  const save = (after) => {
-    if (!draft.title.trim()) { const el = $("#f-title"); el.focus(); $("#title-err").hidden = false; return false; }
-    draft.updatedAt = nowIso();
-    const i = state.events.findIndex(e => e.id === draft.id);
-    if (i >= 0) state.events[i] = draft; else state.events.push(draft);
-    const saved = draft; persist(); close(); render(); toast(draftIsNew ? "Programme added" : "Saved");
-    if (after) after(saved);
-    return true;
-  };
-  $("#e-save").onclick = () => save();
-  if (!draftIsNew) {
-    $("#e-poster").onclick = () => save(ev => { state.posterId = ev.id; setTab("poster"); });
-    $("#e-copy").onclick = () => copyText(caption(draft), "Announcement copied. Paste it in WhatsApp.");
-    $("#e-dup").onclick = () => { const c = JSON.parse(JSON.stringify(draft)); Object.assign(c, { id: uid(), title: c.title + " (copy)", date: "", status: "planning", attendance: "", reflection: "", createdAt: nowIso(), updatedAt: nowIso() }); c.tasks.forEach(t => { t.id = uid(); t.done = false; }); close(); openEditor(c); };
-    const del = $("#e-del");
-    del.onclick = () => {
-      if (!del.classList.contains("armed")) { del.classList.add("armed"); del.textContent = "Tap again to delete"; return; }
-      state.events = state.events.filter(e => e.id !== draft.id); state.deleted[draft.id] = nowIso();
-      photoDB.del(draft.id); persist(); close(); render(); toast("Deleted");
-    };
+/* ---------- programme editor ----------
+   New programmes open as a short guided flow (one question per step, tap instead of type).
+   Existing programmes open as the full form, with the same tap-to-fill chips. */
+const DUR = { talk: 90, hiking: 300, iftar: 120, usrah: 90, qiyam: 150, charity: 180, sports: 120, other: 120 };
+const TIMES = [["subuh", "After Subuh", "06:30"], ["morning", "Morning", "09:00"], ["zohor", "After Zohor", "14:00"], ["asar", "After Asar", "17:00"],
+  ["iftar", "Before Maghrib", "18:45"], ["maghrib", "After Maghrib", "19:45"], ["isyak", "After Isyak", "21:00"], ["night", "Late night", "03:30"]];
+const POPULAR_TIME = { talk: "isyak", hiking: "subuh", iftar: "iftar", usrah: "isyak", qiyam: "night", charity: "morning", sports: "asar", other: "isyak" };
+const HINTS = { talk: "Kuliah, forum, tazkirah", hiking: "Trails and tadabbur alam", iftar: "Breaking fast together", usrah: "Small study circles", qiyam: "Night prayers and reflection", charity: "Ziarah, food drives, aid", sports: "Futsal, games, ukhuwah", other: "Camp, seminar, anything else" };
+const IDEAS = { talk: ["Finding Peace in Solat", "Youth & Social Media", "Kuliah Maghrib", "Forum Perdana"], hiking: ["Sunrise Hike", "Tadabbur Alam Hike", "Bukit Broga Hike"],
+  iftar: ["Iftar Jama'ie", "Iftar Perdana", "Iftar with the Asnaf"], usrah: ["Usrah Mingguan", "Halaqah Sirah", "Usrah Muslimah"], qiyam: ["Malam Qiyam", "Qiyamullail Ramadan", "Night of Reflection"],
+  charity: ["Ziarah Rumah Anak Yatim", "Bubur Lambuk Drive", "Food Bank Run"], sports: ["Futsal Ukhuwah", "Sukan Ukhuwah", "Badminton Night"], other: ["Mukhayyam", "Ihya Ramadan", "Seminar"] };
+const AUD = ["Open to all", "Students", "Youth", "Muslimin", "Muslimat", "Families", "Members only"];
+const WSTEPS = ["Type", "Name", "When", "Where & who", "Review"];
+const toMin = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+const addMin = (t, n) => { const x = ((toMin(t) + n) % 1440 + 1440) % 1440; return pad2(Math.floor(x / 60)) + ":" + pad2(x % 60); };
+const minsBetween = (a, b) => { const d = toMin(b) - toMin(a); return d <= 0 ? d + 1440 : d; };
+const durLabel = m => [Math.floor(m / 60) ? Math.floor(m / 60) + "h" : "", m % 60 ? (m % 60) + "m" : ""].filter(Boolean).join(" ");
+const splitAud = a => String(a || "").split(/\s*,\s*/).filter(Boolean);
+function dateOpts() {
+  const now = new Date(), out = [["Today", 0], ["Tomorrow", 1]];
+  [[5, "Fri"], [6, "Sat"], [0, "Sun"]].forEach(([dow, n]) => { const diff = (dow - now.getDay() + 7) % 7; if (diff >= 2) out.push([`This ${n}`, diff]); });
+  out.push(["Next week", 7]);
+  return out.map(([label, add]) => { const d = new Date(now); d.setDate(d.getDate() + add); const ds = `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; return { label, ds, sub: d.toLocaleDateString("en-GB", { day: "numeric", month: "short" }) }; })
+    .sort((x, y) => x.ds.localeCompare(y.ds));
+}
+const pastValues = f => [...new Set(sorted(state.events.filter(e => e[f] && e.id !== draft.id), -1).map(e => e[f].trim()))].slice(0, 6);
+const pick = (attrs, label, on, sub = "", extra = "") => `<button type="button" class="pick${extra}" ${attrs} aria-pressed="${!!on}">${on ? icon("check") : ""}<span>${esc(label)}</span>${sub ? `<small>${esc(sub)}</small>` : ""}</button>`;
+
+function dateChips(d, allowNone) {
+  const opts = dateOpts(), custom = d.date && !opts.some(o => o.ds === d.date);
+  return `<div class="chipset">${opts.map(o => pick(`data-qdate="${o.ds}"`, o.label, d.date === o.ds, o.sub)).join("")}
+    <label class="pick pick-date${custom ? " on" : ""}">${custom ? icon("check") : icon("cal")}<span>${custom ? esc(fmtDateShort(d.date)) : "Pick a date"}</span><input type="date" data-f="date" value="${esc(d.date)}" aria-label="Pick a date"></label>
+    ${allowNone ? pick('data-qdate=""', "Not decided yet", !d.date) : ""}</div>`;
+}
+function timeChips(d) {
+  const pop = POPULAR_TIME[d.type];
+  return `<div class="chipset">${TIMES.map(([k, l, t]) => pick(`data-qtime="${k}"`, l, d.start === t, fmtTime(t), k === pop ? " pop" : "")).join("")}</div>`;
+}
+function durChips(d) {
+  if (!d.start) return "";
+  const cur = d.end ? minsBetween(d.start, d.end) : 0, list = [...new Set([60, 90, 120, 180, DUR[d.type] || 120, 300])].sort((a, b) => a - b);
+  return `<div class="chipset">${list.map(m => pick(`data-qdur="${m}"`, durLabel(m), cur === m, d.start ? "until " + fmtTime(addMin(d.start, m)) : "")).join("")}</div>`;
+}
+function audChips(d) { const cur = splitAud(d.audience); return `<div class="chipset">${AUD.map(a => pick(`data-aud="${esc(a)}"`, a, cur.includes(a))).join("")}</div>`; }
+function statusPills(d, all) {
+  const list = all ? Object.keys(STATUS) : ["idea", "planning", "confirmed"];
+  const help = { idea: "Just a thought", planning: "Working on it", confirmed: "It's happening", done: "Finished", cancelled: "Not happening" };
+  return `<div class="chipset" role="radiogroup" aria-label="Status">${list.map(k => `<button type="button" class="pick st st-${k}" role="radio" data-st="${k}" aria-checked="${d.status === k}" aria-pressed="${d.status === k}">${d.status === k ? icon("check") : ""}<span>${STATUS[k]}</span><small>${help[k]}</small></button>`).join("")}</div>`;
+}
+function whenSummary(d) {
+  if (!d.date) return `<div class="summary muted" aria-live="polite">${icon("cal")}<span>No date yet. That's fine: it's saved as an idea, and you can set the date later.</span></div>`;
+  const others = state.events.filter(e => e.id !== d.id && e.date === d.date && e.status !== "cancelled");
+  const clash = others.find(e => d.start && e.start && Math.abs(toMin(e.start) - toMin(d.start)) < 120);
+  return `<div class="summary" aria-live="polite">${icon("cal")}<span><b>${esc(fmtDateLong(d.date))}</b>${d.start ? ` · ${esc(timeRange(d))}` : ""}${d.timeNote ? ` (${esc(d.timeNote)})` : ""}<br><small>${esc(countdown(d.date))} · ${esc(hijri(d.date))}</small></span></div>
+    ${others.length ? `<div class="summary warnbox" role="status">${icon("clock")}<span>${clash ? "Same time as" : "Also on this day:"} ${others.map(e => `<b>${esc(e.title || "Untitled")}</b>${e.start ? " at " + esc(fmtTime(e.start)) : ""}`).join(", ")}.${clash ? " People may have to choose between them." : ""}</span></div>` : ""}`;
+}
+function applyQuick(b) {
+  const d = draft, ds = b.dataset;
+  if (ds.qdate != null) { d.date = ds.qdate; if (!d.date) d.status = "idea"; else if (d.status === "idea") d.status = "planning"; }
+  else if (ds.qtime) {
+    const [, l, t] = TIMES.find(x => x[0] === ds.qtime);
+    const dur = d.start && d.end ? minsBetween(d.start, d.end) : DUR[d.type] || 120;
+    d.start = t; d.end = addMin(t, dur);
+    if (!d.timeNote || TIMES.some(x => x[1] === d.timeNote)) d.timeNote = /^(After|Before)/.test(l) ? l : "";
   }
-  fillEditor();
+  else if (ds.qdur) { if (d.start) d.end = addMin(d.start, +ds.qdur); }
+  else if (ds.aud) {
+    let cur = splitAud(d.audience); const a = ds.aud;
+    if (cur.includes(a)) cur = cur.filter(x => x !== a);
+    else cur = a === "Open to all" ? [a] : [...cur.filter(x => x !== "Open to all"), a];
+    d.audience = cur.join(", ");
+  }
+  else if (ds.st) d.status = ds.st;
+  else if (ds.fill) { const i = ds.fill.indexOf("|"); d[ds.fill.slice(0, i)] = ds.fill.slice(i + 1); }
+  else if (ds.wtype) setType(ds.wtype);
+  else return false;
+  return true;
+}
+function setType(k) {
+  const old = draft.type; draft.type = k;
+  // swap in the new type's checklist if the old one was untouched
+  if (draft.tasks.every(t => !t.done) && draft.tasks.map(t => t.text).join("|") === typeOf({ type: old }).tasks.join("|")) draft.tasks = typeOf(draft).tasks.map(text => ({ id: uid(), text, done: false }));
+}
+
+let draft = null, draftIsNew = false, draftOrig = "", wiz = null, ed = null;
+function openEditor(ev, focus, opts = {}) {
+  draftIsNew = !state.events.some(e => e.id === ev.id);
+  draft = JSON.parse(JSON.stringify(ev)); draftOrig = JSON.stringify(draft);
+  wiz = draftIsNew && opts.step != null ? { step: opts.step, max: opts.step, dir: 1 } : null;
+  ed = { lastFocus: document.activeElement, confirming: false };
+  $("#modal-root").innerHTML = `<div class="scrim" id="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="e-title">
+    <div class="sheet-head" id="e-head"></div><div class="sheet-body" id="e-body"></div><div class="sheet-foot" id="e-foot"></div></div></div>`;
+  ed.onKey = e => {
+    if (e.key === "Escape") { e.preventDefault(); ed.confirming ? paintFoot() : requestClose(); }
+    else if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) wiz ? wizNext() : saveDraft();
+  };
+  document.addEventListener("keydown", ed.onKey);
+  $("#scrim").addEventListener("mousedown", e => { if (e.target.id === "scrim") requestClose(); });
+  bindEditorBody();
+  paintEditor();
   setTimeout(() => {
     if (focus === "after") { const s = $("#sec-after"); s && s.scrollIntoView({ block: "start" }); const a = $("#f-attendance"); a && a.focus({ preventScroll: true }); }
-    else if (draftIsNew) $("#f-title").focus();
+    else focusStep();
   }, 30);
 }
+function focusStep() {
+  if (!wiz) { if (draftIsNew) { const t = $("#f-title"); t && t.focus(); } return; }
+  const el = wiz.step === 0 ? ($(".tile[aria-pressed=true]") || $(".tile")) : wiz.step === 1 ? $("#f-title") : wiz.step === 3 ? $("#f-venue") : $("#w-next");
+  el && el.focus({ preventScroll: true });
+}
+function closeEditor() {
+  document.removeEventListener("keydown", ed.onKey);
+  $("#modal-root").innerHTML = ""; draft = null; wiz = null;
+  if (ed.lastFocus && ed.lastFocus.focus) ed.lastFocus.focus();
+}
+function requestClose() {
+  const dirty = JSON.stringify(draft) !== draftOrig && (!draftIsNew || draft.title.trim());
+  if (!dirty) return closeEditor();
+  ed.confirming = true;
+  $("#e-foot").innerHTML = `<span class="confirm-q">${draftIsNew ? "Discard this new programme?" : "Discard your changes?"}</span><div class="spacer"></div>
+    <button class="btn" type="button" id="c-keep">Keep editing</button><button class="btn danger armed" type="button" id="c-drop">Discard</button>`;
+  $("#c-keep").onclick = () => paintFoot(); $("#c-drop").onclick = closeEditor; $("#c-keep").focus();
+}
+function saveDraft(after) {
+  if (!draft.title.trim()) {
+    if (wiz) { goStep(1); setTimeout(() => { $("#title-err").hidden = false; }, 0); return false; }
+    const el = $("#f-title"); el.focus(); $("#title-err").hidden = false; return false;
+  }
+  draft.title = draft.title.trim(); draft.updatedAt = nowIso();
+  const i = state.events.findIndex(e => e.id === draft.id);
+  if (i >= 0) state.events[i] = draft; else state.events.push(draft);
+  const saved = draft, wasNew = draftIsNew; persist(); closeEditor(); render(); toast(wasNew ? `“${saved.title}” added` : "Saved");
+  if (after) after(saved);
+  return true;
+}
+function paintEditor() { paintHead(); paintBody(); paintFoot(); }
+function paintHead() {
+  const h = $("#e-head");
+  h.innerHTML = `<div style="flex:1;min-width:0"><div class="kick">${draftIsNew ? "New programme" : "Programme"}${wiz ? ` · Step ${wiz.step + 1} of ${WSTEPS.length}<span class="kick-step"> · ${esc(WSTEPS[wiz.step])}</span>` : ""}</div><h2 id="e-title">${esc(draft.title || "Untitled programme")}</h2>
+    ${wiz ? `<ol class="stepper">${WSTEPS.map((l, i) => `<li><button type="button" data-wgo="${i}" class="${i < wiz.step ? "done" : ""}${i === wiz.step ? " cur" : ""}" ${i === wiz.step ? 'aria-current="step"' : ""} ${i > wiz.max ? "disabled" : ""}><span>${i < wiz.step ? "✓ " : ""}${esc(l)}</span></button></li>`).join("")}</ol>` : ""}</div>
+    ${draftIsNew ? `<button class="btn small ghost" type="button" id="e-mode" title="${wiz ? "See every field on one page" : "Go back to the step-by-step guide"}">${wiz ? "Full form" : "Guided"}</button>` : ""}
+    <button class="x" type="button" id="e-close" aria-label="Close">×</button>`;
+  $("#e-close").onclick = requestClose;
+  const m = $("#e-mode");
+  if (m) m.onclick = () => { wiz = wiz ? null : { step: 1, max: 4, dir: 1 }; paintEditor(); $("#e-body").scrollTop = 0; focusStep(); };
+}
+function paintBody(keepScroll) {
+  const body = $("#e-body"), y = body.scrollTop;
+  body.innerHTML = wiz ? wizBody() : formBody();
+  if (keepScroll) body.scrollTop = y; else body.scrollTop = 0;
+  const t = $("#e-title"); if (t) t.textContent = draft.title || "Untitled programme";
+}
+function paintFoot() {
+  ed.confirming = false;
+  const f = $("#e-foot");
+  if (wiz) {
+    const s = wiz.step, last = s === WSTEPS.length - 1;
+    const empty = (s === 2 && !draft.date) || (s === 3 && !draft.venue && !draft.speaker && !draft.audience);
+    f.innerHTML = `${s > 0 ? `<button class="btn ghost" type="button" id="w-back">${icon("left")}Back</button>` : `<span class="note" style="align-self:center">Tap a card to start</span>`}<div class="spacer"></div>
+      ${last ? `<button class="btn" type="button" id="w-poster">${icon("image")}Create & make poster</button><button class="btn primary" type="button" id="w-next">${icon("check")}Create programme</button>`
+        : s > 0 ? `<button class="btn primary" type="button" id="w-next">${empty ? "Skip for now" : "Next: " + esc(WSTEPS[s + 1])}${icon("right")}</button>` : ""}`;
+    const back = $("#w-back"); if (back) back.onclick = () => goStep(s - 1);
+    const next = $("#w-next"); if (next) next.onclick = wizNext;
+    const pst = $("#w-poster"); if (pst) pst.onclick = () => saveDraft(ev => { state.posterId = ev.id; setTab("poster"); });
+    return;
+  }
+  f.innerHTML = `<button class="btn primary" type="button" id="e-save">${icon("check")}${draftIsNew ? "Create programme" : "Save"}</button>
+    ${draftIsNew ? "" : `<button class="btn" type="button" id="e-poster">${icon("image")}Poster</button><button class="btn" type="button" id="e-copy">${icon("copy")}Announcement</button><button class="btn" type="button" id="e-dup">Duplicate</button>`}
+    <div class="spacer"></div>${draftIsNew ? "" : `<button class="btn danger" type="button" id="e-del">Delete</button>`}`;
+  $("#e-save").onclick = () => saveDraft();
+  if (draftIsNew) return;
+  $("#e-poster").onclick = () => saveDraft(ev => { state.posterId = ev.id; setTab("poster"); });
+  $("#e-copy").onclick = () => copyText(caption(draft), "Announcement copied. Paste it in WhatsApp.");
+  $("#e-dup").onclick = () => { const c = JSON.parse(JSON.stringify(draft)); Object.assign(c, { id: uid(), title: c.title + " (copy)", date: "", status: "planning", attendance: "", reflection: "", createdAt: nowIso(), updatedAt: nowIso() }); c.tasks.forEach(t => { t.id = uid(); t.done = false; }); closeEditor(); openEditor(c); };
+  const del = $("#e-del");
+  del.onclick = () => {
+    if (!del.classList.contains("armed")) { del.classList.add("armed"); del.textContent = "Tap again to delete"; return; }
+    state.events = state.events.filter(e => e.id !== draft.id); state.deleted[draft.id] = nowIso();
+    photoDB.del(draft.id); persist(); closeEditor(); render(); toast("Deleted");
+  };
+}
+function goStep(n) {
+  if (!wiz || n < 0 || n >= WSTEPS.length) return;
+  wiz.dir = n >= wiz.step ? 1 : -1; wiz.step = n; wiz.max = Math.max(wiz.max, n);
+  paintEditor(); focusStep();
+}
+function wizNext() {
+  if (!wiz) return;
+  if (wiz.step === 0 && draft.type === "other" && !draft.typeLabel.trim()) { const i = $("#f-typeLabel"); i && i.focus(); }
+  if (wiz.step === 1 && !draft.title.trim()) { $("#title-err").hidden = false; $("#f-title").focus(); return; }
+  if (wiz.step === WSTEPS.length - 1) return saveDraft();
+  goStep(wiz.step + 1);
+}
+
+function wizBody() {
+  const d = draft, T = typeOf(d), s = wiz.step, c = tcol(d);
+  const q = (h, p) => `<div class="wz-q"><h3>${h}</h3>${p ? `<p class="muted">${p}</p>` : ""}</div>`;
+  let h = "";
+  if (s === 0) {
+    h = q("What are you planning?", "Pick one. Each comes with its own checklist and poster style, and you can change it later.") +
+      `<div class="tiles">${TYPE_KEYS.map(k => `<button type="button" class="tile" data-wtype="${k}" aria-pressed="${d.type === k && wiz.max > 0}" style="--c:${TYPE_COLOR[k]}"><span class="ti">${icon(TYPES[k].icon)}</span><b>${esc(TYPES[k].label)}</b><small>${esc(HINTS[k])}</small></button>`).join("")}</div>`;
+  } else if (s === 1) {
+    h = q("What's it called?", "This becomes the headline on your poster.") +
+      `${d.type === "other" ? `<div class="field" style="margin-bottom:12px"><label for="f-typeLabel">What kind of programme is it?</label><input id="f-typeLabel" data-f="typeLabel" value="${esc(d.typeLabel)}" placeholder="e.g. Camp, Seminar, Mukhayyam"></div>` : ""}
+      <div class="field"><label for="f-title">Programme name</label><input class="big-input" id="f-title" data-f="title" value="${esc(d.title)}" placeholder="${esc(IDEAS[d.type][0])}" autocomplete="off" enterkeyhint="next"><span class="err" id="title-err" hidden>Give it a name to continue. You can tap one of the ideas below.</span></div>
+      <span class="q-label">Need an idea? Tap to use it</span><div class="chipset">${IDEAS[d.type].map(t => pick(`data-fill="title|${esc(t)}"`, t, d.title === t)).join("")}</div>
+      <div class="field" style="margin-top:18px"><label for="f-theme">Theme or tagline <span class="opt">optional</span></label><input id="f-theme" data-f="theme" value="${esc(d.theme)}" placeholder="Shown under the name, e.g. “Reconnecting with the One who never leaves you”" enterkeyhint="next"></div>
+      <div class="wz-preview" style="--c:${c}" aria-hidden="true"><span class="lbl">${icon(T.icon)}${esc(d.type === "other" && d.typeLabel ? d.typeLabel : T.poster)}</span><b id="pv-title">${esc(d.title || "Your programme name")}</b><i id="pv-theme">${esc(d.theme)}</i><small>Poster preview</small></div>`;
+  } else if (s === 2) {
+    h = q("When is it?", "Tap a day and a time. Times follow the prayer times people already plan around.") +
+      `<span class="q-label">Day</span>${dateChips(d, true)}
+      ${d.date ? `<span class="q-label">Start time</span>${timeChips(d)}
+        <details class="exact"${d.start && !TIMES.some(x => x[2] === d.start) ? " open" : ""}><summary>Set an exact time instead</summary><div class="fgrid" style="margin-top:8px">${field("start", "Starts", "t keep", "time")}${field("end", "Ends", "t keep", "time")}${field("timeNote", "Time note", "t", "text", 'placeholder="e.g. Meet at the gate"')}</div></details>
+        ${d.start ? `<span class="q-label">How long?</span>${durChips(d)}` : ""}` : ""}
+      ${whenSummary(d)}`;
+  } else if (s === 3) {
+    const venues = pastValues("venue"), speakers = pastValues("speaker");
+    h = q("Where, and who's it for?", "Fill in what you know. Everything here can wait until later.") +
+      `<div class="field"><label for="f-venue">${d.type === "hiking" ? "Trail or meeting point" : "Venue"}</label><input id="f-venue" data-f="venue" value="${esc(d.venue)}" placeholder="e.g. Masjid Al-Hidayah" enterkeyhint="next"></div>
+      ${venues.length ? `<div class="chipset" style="margin-top:8px"><span class="note" style="align-self:center">Used before:</span>${venues.map(v => pick(`data-fill="venue|${esc(v)}"`, v, d.venue === v)).join("")}</div>` : ""}
+      <div class="field" style="margin-top:16px"><label for="f-speaker">${esc(T.speakerLabel)} <span class="opt">optional</span></label><input id="f-speaker" data-f="speaker" value="${esc(d.speaker)}" placeholder="e.g. Ustaz Ahmad" enterkeyhint="next"></div>
+      ${speakers.length ? `<div class="chipset" style="margin-top:8px"><span class="note" style="align-self:center">Used before:</span>${speakers.map(v => pick(`data-fill="speaker|${esc(v)}"`, v, d.speaker === v)).join("")}</div>` : ""}
+      <span class="q-label">Who is it for? <span class="opt">tap any that fit</span></span>${audChips(d)}
+      <div class="field" style="margin-top:16px"><label for="f-fee">Fee <span class="opt">leave blank if it's free</span></label><input id="f-fee" data-f="fee" value="${esc(d.fee)}" placeholder="Free" enterkeyhint="done"></div>`;
+  } else {
+    const rows = [
+      ["cal", "When", d.date ? `${fmtDateLong(d.date)}${d.start ? " · " + timeRange(d) : ""}` : "", 2],
+      ["pin", d.type === "hiking" ? "Meeting point" : "Venue", d.venue, 3],
+      ["user", T.speakerLabel, d.speaker, 3],
+      ["people", "For", d.audience, 3],
+      ["ticket", "Fee", d.fee || "Free", 3],
+    ];
+    h = q("All set. Have a look", "Tap Edit to change anything. Contact, registration link and budget can be added later.") +
+      `<div class="wz-preview big" style="--c:${c}"><span class="lbl">${icon(T.icon)}${esc(typeLabel(d))}</span><b>${esc(d.title || "Untitled programme")}</b>${d.theme ? `<i>${esc(d.theme)}</i>` : ""}<button type="button" class="pv-edit" data-wgo="1">Edit name</button></div>
+      <div class="review">${rows.map(([ic, l, v, st]) => `<div class="rv" style="--c:${c}">${icon(ic)}<span><small>${esc(l)}</small>${v ? esc(v) : `<em>Not set yet</em>`}</span><button type="button" class="btn small ghost" data-wgo="${st}">Edit</button></div>`).join("")}</div>
+      <span class="q-label">How sure is it?</span>${statusPills(d)}
+      <details class="exact" style="margin-top:16px"><summary>${d.tasks.length} checklist items added for you</summary><ul class="tasks" style="margin-top:6px">${d.tasks.map(t => `<li>${icon("check")}<span>${esc(t.text)}</span></li>`).join("")}</ul><p class="note">You can tick these off, edit them or add more after creating.</p></details>`;
+  }
+  return `<div class="wz${wiz.dir < 0 ? " back" : ""}">${h}</div>`;
+}
+
 function field(f, label, cls = "", type = "text", extra = "") {
   return `<div class="field ${cls}"><label for="f-${f}">${label}</label><input id="f-${f}" data-f="${f}" type="${type}" value="${esc(draft[f])}" ${extra}></div>`;
 }
-function fillEditor() {
-  const d = draft, T = typeOf(d), body = $("#e-body"), sum = spend(d);
-  body.innerHTML = `
-  <fieldset><legend>What</legend>
-    <div class="typepick" role="group" aria-label="Type">${TYPE_KEYS.map(k => `<button type="button" data-type="${k}" aria-pressed="${d.type === k}">${icon(TYPES[k].icon)}${esc(TYPES[k].label)}</button>`).join("")}</div>
-    <div class="fgrid" style="margin-top:10px">
+function formBody() {
+  const d = draft, T = typeOf(d), sum = spend(d);
+  const secs = [["sec-what", "Basics"], ["sec-when", "When"], ["sec-where", "Where"], ["sec-people", "People"], ["sec-join", "Joining"], ["sec-check", "Checklist"], ["sec-bud", "Budget"], ["sec-after", "After"], ["sec-notes", "Notes"]];
+  return `<nav class="secnav" aria-label="Jump to section">${secs.map(([id, l]) => `<button type="button" data-jump="${id}">${l}</button>`).join("")}</nav>
+  <fieldset id="sec-what"><legend>What</legend>
+    <div class="typepick" role="group" aria-label="Type">${TYPE_KEYS.map(k => `<button type="button" data-type="${k}" aria-pressed="${d.type === k}" style="--c:${TYPE_COLOR[k]}">${icon(TYPES[k].icon)}${esc(TYPES[k].label)}</button>`).join("")}</div>
+    <div class="fgrid" style="margin-top:12px">
       ${d.type === "other" ? field("typeLabel", "What kind of programme?", "", "text", 'placeholder="e.g. Seminar, Camp, Mukhayyam"') : ""}
-      <div class="field"><label for="f-title">Title</label><input id="f-title" data-f="title" value="${esc(d.title)}" placeholder="${esc({ talk: "e.g. Finding Peace in Solat", hiking: "e.g. Bukit Broga Sunrise Hike", iftar: "e.g. Iftar Jama'ie Ramadan 1448", usrah: "e.g. Usrah Mingguan", qiyam: "e.g. Malam Qiyam Ramadan" }[d.type] || "Programme name")}"><span class="err" id="title-err" hidden>Give it a title.</span></div>
-      ${field("theme", "Theme / topic / tagline", "", "text", 'placeholder="Shown under the title on the poster"')}
-      <div class="field h"><label for="f-status">Status</label><select id="f-status" data-f="status">${Object.entries(STATUS).map(([k, l]) => `<option value="${k}" ${d.status === k ? "selected" : ""}>${l}</option>`).join("")}</select></div>
-      ${field("audience", "Who is it for?", "h", "text", 'placeholder="e.g. Students, Muslimah, Open to all"')}
-    </div></fieldset>
-  <fieldset><legend>When</legend><div class="fgrid">
-      ${field("date", "Date", "t keep", "date")}${field("start", "Starts", "t keep", "time")}${field("end", "Ends", "t keep", "time")}
-      ${field("timeNote", "Time note", "", "text", 'placeholder="e.g. After Isyak, Meet at 5:30 AM"')}
-      ${d.date ? `<p class="note" style="grid-column:span 6;margin:0">${esc(fmtDateLong(d.date))} · ${esc(hijri(d.date))} · ${esc(countdown(d.date))}</p>` : ""}
-  </div></fieldset>
-  <fieldset><legend>Where</legend><div class="fgrid">
+      <div class="field"><label for="f-title">Programme name</label><input class="big-input" id="f-title" data-f="title" value="${esc(d.title)}" placeholder="${esc(IDEAS[d.type][0])}" autocomplete="off"><span class="err" id="title-err" hidden>Give it a name before saving.</span></div>
+      ${field("theme", 'Theme or tagline <span class="opt">optional</span>', "", "text", 'placeholder="Shown under the name on the poster"')}
+    </div>
+    <span class="q-label">Status</span>${statusPills(d, true)}
+    <span class="q-label">Who is it for?</span>${audChips(d)}
+  </fieldset>
+  <fieldset id="sec-when"><legend>When</legend>
+    <span class="q-label" style="margin-top:0">Day</span>${dateChips(d, true)}
+    ${d.date ? `<span class="q-label">Start time</span>${timeChips(d)}` : ""}
+    <div class="fgrid" style="margin-top:12px">${field("start", "Starts", "t keep", "time")}${field("end", "Ends", "t keep", "time")}${field("timeNote", "Time note", "t", "text", 'placeholder="e.g. After Isyak"')}</div>
+    ${d.start ? `<span class="q-label">How long?</span>${durChips(d)}` : ""}
+    ${whenSummary(d)}
+  </fieldset>
+  <fieldset id="sec-where"><legend>Where</legend><div class="fgrid">
       ${field("venue", d.type === "hiking" ? "Trail / meeting point" : "Venue", "h", "text", 'placeholder="e.g. Masjid Al-Hidayah"')}${field("address", "Area / address", "h")}
       ${field("mapUrl", "Google Maps / Waze link", "", "url", 'placeholder="https://maps.app.goo.gl/…"')}
-  </div></fieldset>
-  <fieldset><legend>People</legend><div class="fgrid">
-      ${field("speaker", T.speakerLabel, "h", "text", 'placeholder="e.g. Ustaz Ahmad"')}${field("pic", "Person in charge", "h", "text", 'placeholder="Who runs it"')}
-  </div></fieldset>
-  <fieldset><legend>Joining</legend><div class="fgrid">
+  </div>${pastValues("venue").filter(v => v !== d.venue).length ? `<div class="chipset" style="margin-top:8px"><span class="note" style="align-self:center">Used before:</span>${pastValues("venue").map(v => pick(`data-fill="venue|${esc(v)}"`, v, d.venue === v)).join("")}</div>` : ""}</fieldset>
+  <fieldset id="sec-people"><legend>People</legend><div class="fgrid">
+      ${field("speaker", esc(T.speakerLabel), "h", "text", 'placeholder="e.g. Ustaz Ahmad"')}${field("pic", "Person in charge", "h", "text", 'placeholder="Who runs it"')}
+  </div>${pastValues("speaker").filter(v => v !== d.speaker).length ? `<div class="chipset" style="margin-top:8px"><span class="note" style="align-self:center">Used before:</span>${pastValues("speaker").map(v => pick(`data-fill="speaker|${esc(v)}"`, v, d.speaker === v)).join("")}</div>` : ""}</fieldset>
+  <fieldset id="sec-join"><legend>Joining</legend><div class="fgrid">
       ${field("fee", "Fee", "t keep", "text", 'placeholder="Blank = Free"')}${field("capacity", "Seats / pax", "t keep", "number", 'min="0" inputmode="numeric"')}${field("contact", "Contact", "t", "text", 'placeholder="Name 012-345 6789"')}
       ${field("regUrl", "Registration link", "", "url", 'placeholder="https://forms.gle/…"')}
   </div></fieldset>
-  <fieldset><legend>Checklist</legend>
+  <fieldset id="sec-check"><legend>Checklist</legend>
     <div id="task-list">${d.tasks.map((t, i) => `<div class="rowedit"><input type="checkbox" data-tdone="${i}" ${t.done ? "checked" : ""} aria-label="Done"><input class="grow" data-ttext="${i}" value="${esc(t.text)}" aria-label="Task"><button class="rm" type="button" data-trm="${i}" aria-label="Remove task">×</button></div>`).join("")}</div>
     <div class="rowedit"><input class="grow" id="t-new" placeholder="Add a task and press Enter"><button class="btn small" type="button" id="t-add">Add</button></div>
     ${d.tasks.length ? "" : `<button class="btn small ghost" type="button" id="t-defaults">Add the usual ${esc(T.label)} checklist</button>`}
   </fieldset>
-  <fieldset><legend>Budget</legend>
+  <fieldset id="sec-bud"><legend>Budget</legend>
     <div id="bud-list">${d.budget.map((b, i) => `<div class="rowedit"><input class="grow" data-bitem="${i}" value="${esc(b.item)}" placeholder="Item" aria-label="Item"><input class="amt" data-bamt="${i}" value="${esc(b.amount)}" inputmode="decimal" placeholder="0.00" aria-label="Amount"><button class="rm" type="button" data-brm="${i}" aria-label="Remove item">×</button></div>`).join("")}</div>
     <button class="btn small" type="button" id="b-add">+ Add cost</button>
     ${d.budget.length ? `<div class="total"><span>Total</span><span id="b-total">${esc(money(sum))}</span></div>` : ""}
@@ -860,40 +1136,63 @@ function fillEditor() {
       ${field("attendance", "How many came?", "t keep", "number", 'min="0" inputmode="numeric"')}
       <div class="field"><label for="f-reflection">Reflection: what went well, what to improve</label><textarea id="f-reflection" data-f="reflection">${esc(d.reflection)}</textarea></div>
   </div></fieldset>
-  <fieldset><legend>Notes</legend><div class="field"><textarea id="f-notes" data-f="notes" placeholder="Things to bring, contacts, ideas…">${esc(d.notes)}</textarea></div></fieldset>
+  <fieldset id="sec-notes"><legend>Notes</legend><div class="field"><textarea id="f-notes" data-f="notes" placeholder="Things to bring, contacts, ideas…">${esc(d.notes)}</textarea></div></fieldset>
   ${d.date && !draftIsNew ? `<div class="quick"><a class="btn small" href="${esc(googleCal(d))}" target="_blank" rel="noopener">${icon("cal")}Add to Google Calendar</a><button class="btn small" type="button" id="e-ics">${icon("download")}Calendar file (.ics)</button>${d.mapUrl ? `<a class="btn small" href="${esc(d.mapUrl)}" target="_blank" rel="noopener">${icon("pin")}Open map</a>` : ""}</div>` : ""}`;
-
-  body.oninput = e => {
+}
+function bindEditorBody() {
+  const body = $("#e-body");
+  const keep = () => { const f = document.activeElement && document.activeElement.id; paintBody(true); if (f && f.startsWith("f-") && $("#" + f)) { const el = $("#" + f); el.focus({ preventScroll: true }); } };
+  body.addEventListener("input", e => {
     const t = e.target;
-    if (t.dataset.f) { draft[t.dataset.f] = t.value; if (t.dataset.f === "title") { $("#e-title").textContent = t.value || "Untitled programme"; $("#title-err").hidden = true; } }
+    if (t.dataset.f) {
+      draft[t.dataset.f] = t.value;
+      if (t.dataset.f === "title") { $("#e-title").textContent = t.value || "Untitled programme"; const er = $("#title-err"); if (er) er.hidden = true; }
+      const pv = $("#pv-" + t.dataset.f); if (pv) pv.textContent = t.value || (t.dataset.f === "title" ? "Your programme name" : "");
+    }
     else if (t.dataset.ttext != null) draft.tasks[+t.dataset.ttext].text = t.value;
     else if (t.dataset.bitem != null) draft.budget[+t.dataset.bitem].item = t.value;
     else if (t.dataset.bamt != null) { draft.budget[+t.dataset.bamt].amount = t.value; const bt = $("#b-total"); if (bt) bt.textContent = money(spend(draft)); }
-  };
-  body.onchange = e => {
+  });
+  body.addEventListener("change", e => {
     const t = e.target;
     if (t.dataset.tdone != null) draft.tasks[+t.dataset.tdone].done = t.checked;
-    if (t.dataset.f === "date" || t.dataset.f === "status") { const y = body.scrollTop; fillEditor(); body.scrollTop = y; }
-  };
-  body.onclick = e => {
-    const b = e.target.closest("button"); if (!b) return;
-    const keep = () => { const y = body.scrollTop; fillEditor(); body.scrollTop = y; };
-    if (b.dataset.type) {
-      const old = draft.type; draft.type = b.dataset.type;
-      // swap in the new type's checklist if the old one was untouched
-      const oldList = typeOf({ type: old }).tasks.join("|");
-      if (draft.tasks.every(t => !t.done) && draft.tasks.map(t => t.text).join("|") === oldList) draft.tasks = typeOf(draft).tasks.map(text => ({ id: uid(), text, done: false }));
-      keep();
+    if (["date", "start", "end"].includes(t.dataset.f)) {
+      if (t.dataset.f === "date" && draft.date && draft.status === "idea") draft.status = "planning";
+      if (t.dataset.f === "start" && draft.start && !draft.end) draft.end = addMin(draft.start, DUR[draft.type] || 120);
+      keep(); if (wiz) paintFoot();
     }
+  });
+  body.addEventListener("keydown", e => {
+    if (e.target.id === "t-new" && e.key === "Enter") { e.preventDefault(); addTask(); return; }
+    if (wiz && e.key === "Enter" && e.target.tagName === "INPUT" && !e.metaKey && !e.ctrlKey) {
+      e.preventDefault();
+      const order = ["f-typeLabel", "f-title", "f-theme", "f-venue", "f-speaker", "f-fee"], i = order.indexOf(e.target.id);
+      const nxt = order.slice(i + 1).map(id => $("#" + id)).find(Boolean);
+      if (nxt && i >= 0) nxt.focus(); else wizNext();
+    }
+  });
+  body.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.jump) { const s = $("#" + b.dataset.jump); s && s.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "start" }); return; }
+    if (b.dataset.wtype) {
+      applyQuick(b); wiz.max = Math.max(wiz.max, 1);
+      $$(".tile").forEach(x => x.setAttribute("aria-pressed", x === b));
+      setTimeout(() => goStep(1), reduceMotion() ? 0 : 220);
+      return;
+    }
+    if (b.dataset.wgo != null) { goStep(+b.dataset.wgo); return; }
+    if (applyQuick(b)) { keep(); if (wiz) paintFoot(); return; }
+    if (b.dataset.type) { setType(b.dataset.type); keep(); }
     else if (b.dataset.trm != null) { draft.tasks.splice(+b.dataset.trm, 1); keep(); }
     else if (b.dataset.brm != null) { draft.budget.splice(+b.dataset.brm, 1); keep(); }
     else if (b.id === "t-add") addTask();
     else if (b.id === "t-defaults") { draft.tasks = typeOf(draft).tasks.map(text => ({ id: uid(), text, done: false })); keep(); }
     else if (b.id === "b-add") { draft.budget.push({ id: uid(), item: "", amount: "" }); keep(); const last = $$("[data-bitem]").pop(); last && last.focus(); }
     else if (b.id === "e-ics") icsFile(draft);
-  };
-  const addTask = () => { const i = $("#t-new"), v = i.value.trim(); if (!v) return; draft.tasks.push({ id: uid(), text: v, done: false }); const y = body.scrollTop; fillEditor(); body.scrollTop = y; $("#t-new").focus(); };
-  $("#t-new").onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); addTask(); } };
+  });
+  // the stepper sits in the header
+  $("#e-head").addEventListener("click", e => { const b = e.target.closest("[data-wgo]"); if (b && wiz) goStep(+b.dataset.wgo); });
+  const addTask = () => { const i = $("#t-new"), v = i.value.trim(); if (!v) return; draft.tasks.push({ id: uid(), text: v, done: false }); paintBody(true); $("#t-new").focus(); };
 }
 
 /* ---------- photos for posters (kept on this device, IndexedDB) ---------- */
@@ -1270,14 +1569,14 @@ function posterBlob() { return new Promise(res => $("#pc").toBlob(res, "image/pn
 document.addEventListener("click", async e => {
   const t = e.target.closest("button, a, [data-open]"); if (!t) return;
   if (t.dataset.tab) return setTab(t.dataset.tab);
-  if (t.dataset.new) return openEditor(newEvent(t.dataset.new));
+  if (t.dataset.new) return openEditor(newEvent(t.dataset.new), null, { step: 1 });
   if (t.dataset.settings != null) { e.preventDefault(); return openSettings(); }
   if (t.dataset.open) { e.preventDefault(); const ev = state.events.find(x => x.id === t.dataset.open); if (ev) openEditor(ev, t.dataset.focus); return; }
   if (t.dataset.poster) { state.posterId = t.dataset.poster; return setTab("poster"); }
   if (t.dataset.caption) { const ev = state.events.find(x => x.id === t.dataset.caption); return ev && copyText(caption(ev), "Announcement copied. Paste it in WhatsApp."); }
   if (t.dataset.when) { state.filter.when = t.dataset.when; return render(); }
   if (t.dataset.ftype != null) { state.filter.type = t.dataset.ftype; return render(); }
-  if (t.id === "fab") return openEditor(newEvent(state.filter.type && state.tab === "events" ? state.filter.type : "talk"));
+  if (t.id === "fab") return openEditor(newEvent(state.filter.type && state.tab === "events" ? state.filter.type : "talk"), null, { step: 0 });
   if (t.id === "settings-btn") return openSettings();
   if (t.id === "csv") return exportCSV();
   const ev = state.events.find(x => x.id === state.posterId);

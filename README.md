@@ -4,6 +4,7 @@ Keep track of your dakwah programmes (talks, hikes, iftars, usrah, qiyam, charit
 
 ## Features
 - **Programmes** with type, title, theme, status (Idea → Planning → Confirmed → Done / Cancelled), date, start and end time, a time note ("After Isyak"), venue, address, map link, speaker, person in charge, audience, fee, seats, registration link and contact.
+- **Guided set-up for new programmes**: five short steps (Type → Name → When → Where & who → Review), one question each. Tap instead of type: type cards, title ideas, day chips ("This Fri 25 Dec"), start times based on prayer times ("After Isyak 9:00 PM"), how-long chips, audience chips, and venues and speakers you've used before. A live poster preview, a plain-English date summary with the Hijri date, a warning when another programme is on the same day, and a "Discard?" check before closing with unsaved work. "Full form" shows every field at once.
 - **A ready checklist for each type** (for example the hiking list includes route, weather, transport, first aid and a safety briefing). Edit it, tick items off and add your own.
 - **Budget** per programme, with a total.
 - **After the programme**: attendance and a reflection on what went well and what to improve.

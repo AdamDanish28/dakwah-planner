@@ -8,6 +8,7 @@ Keep track of your dakwah programmes (talks, hikes, iftars, usrah, qiyam, charit
 - **Budget** per programme, with a total.
 - **After the programme**: attendance and a reflection on what went well and what to improve.
 - **Overview**: the next programme with a countdown, open to-dos for the coming weeks, recent programmes waiting for attendance, coming up and ideas without a date.
+- **Timeline**: every dated programme on one horizontal line, with month labels and a Today marker, plus a month calendar beside it. Tap a date on the calendar and a gold marker glides along the line to that programme, and its card pops up. Tap an empty date to plan a programme on that day. Previous/next and Today buttons; drag or swipe the line.
 - **Poster generator**: 4 styles (Classic, Arch, Photo, Bold), 7 colour sets, and 4 sizes (Instagram 4:5, square, story/WhatsApp status 9:16, A4 print). Optional Bismillah or your own Arabic line, Hijri date, your group's name and logo, an extra line, and a background photo. Download as PNG or share straight to WhatsApp or Instagram from your phone.
 - **Announcement text**: a WhatsApp/Instagram caption with emojis, made from the programme details, ready to copy.
 - **Calendar**: add to Google Calendar, or download an .ics file (with a reminder one day before).

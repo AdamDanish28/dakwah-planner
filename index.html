@@ -134,7 +134,7 @@ h2.sec small { font: 500 13px var(--f-body); color: var(--muted); }
 .tasks li { display: flex; gap: 10px; align-items: flex-start; padding: 7px 4px; border-bottom: 1px dashed var(--line); }
 .tasks li:last-child { border-bottom: 0; }
 .tasks label { display: flex; gap: 10px; flex: 1; cursor: pointer; align-items: flex-start; }
-.tasks input[type=checkbox] { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent); flex-shrink: 0; }
+.tasks input[type=checkbox] { margin-top: 1px; }
 .tasks .done { text-decoration: line-through; color: var(--muted); }
 .tasks small { display: block; color: var(--muted); font-size: 12px; }
 
@@ -179,7 +179,6 @@ legend { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; colo
 .typepick button[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--surface)); color: var(--accent); }
 .rowedit { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; }
 .rowedit input { border: 1px solid var(--line); background: var(--paper); border-radius: 8px; padding: 7px 9px; min-width: 0; }
-.rowedit input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--accent); flex-shrink: 0; }
 .rowedit .grow { flex: 1; }
 .rowedit .amt { width: 110px; text-align: right; }
 .rowedit .rm { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 18px; padding: 4px 8px; }
@@ -196,7 +195,7 @@ legend { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; colo
 .preview .acts { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
 .opts { display: grid; gap: 16px; }
 .opt h4 { margin: 0 0 8px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); font-weight: 800; }
-.tpls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.tpls { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
 .tpls button { border: 2px solid var(--line); border-radius: 12px; padding: 4px; background: var(--surface); cursor: pointer; font-size: 12px; font-weight: 700; color: var(--muted); }
 .tpls button canvas { width: 100%; aspect-ratio: 4/5; display: block; border-radius: 7px; margin-bottom: 4px; background: var(--sunk); }
 .tpls button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
@@ -205,7 +204,6 @@ legend { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; colo
 .swatches button i { position: absolute; right: 0; bottom: 0; width: 50%; height: 50%; }
 .swatches button[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--accent); }
 .check { display: flex; gap: 8px; align-items: center; font-size: 14px; cursor: pointer; }
-.check input { width: 18px; height: 18px; accent-color: var(--accent); }
 .caption { white-space: pre-wrap; font-size: 13px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; max-height: 220px; overflow: auto; }
 
 /* timeline + calendar */
@@ -345,6 +343,68 @@ fieldset { scroll-margin-top: 56px; }
 .confirm-q { font-weight: 700; align-self: center; }
 @media (prefers-reduced-motion: reduce) { .wz, .wz.back { animation: none; } .tile, .pick { transition: none; } }
 
+/* checkboxes */
+input[type=checkbox] { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; margin: 0; flex-shrink: 0; display: inline-grid; place-content: center; border: 1.5px solid color-mix(in srgb, var(--ink) 26%, transparent); border-radius: 6px; background: var(--surface); cursor: pointer; transition: background-color .15s, border-color .15s, box-shadow .15s; }
+input[type=checkbox]::before { content: ""; width: 11px; height: 11px; background: var(--accent-ink); clip-path: polygon(12% 50%, 0 64%, 40% 100%, 100% 22%, 87% 9%, 39% 72%); transform: scale(0); transition: transform .14s ease-out; }
+input[type=checkbox]:hover { border-color: var(--accent); }
+input[type=checkbox]:checked { background: var(--accent); border-color: var(--accent); }
+input[type=checkbox]:checked::before { transform: scale(1); }
+input[type=checkbox]:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent); }
+@media (prefers-reduced-motion: reduce) { input[type=checkbox], input[type=checkbox]::before { transition: none; } }
+
+/* to-do dropdown */
+details.todo { margin-top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; }
+details.todo > summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 14px 16px; cursor: pointer; user-select: none; }
+details.todo > summary::-webkit-details-marker { display: none; }
+details.todo > summary:hover { background: color-mix(in srgb, var(--accent) 5%, transparent); }
+details.todo > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.todo-ic { width: 36px; height: 36px; border-radius: 10px; display: grid; place-content: center; background: color-mix(in srgb, var(--accent) 14%, var(--surface)); color: var(--accent); flex-shrink: 0; }
+.todo-ic .ic { width: 19px; height: 19px; }
+.todo-h { flex: 1; min-width: 0; }
+.todo-h b { display: block; font-size: 16px; }
+.todo-h span { font-size: 13px; color: var(--muted); }
+.todo-count { font-weight: 800; font-size: 13px; padding: 3px 10px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); }
+.todo-count.zero { background: var(--sunk); color: var(--muted); }
+.chev { width: 9px; height: 9px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); margin: 0 4px 4px; transition: transform .2s; }
+details.todo[open] .chev { transform: rotate(-135deg); margin-bottom: -2px; }
+.todo-body { border-top: 1px solid var(--line); padding: 4px 16px 10px; }
+.tgroup { padding: 12px 0 6px; }
+.tgroup + .tgroup { border-top: 1px dashed var(--line); }
+.tg-head { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+.tg-head .dot { width: 10px; height: 10px; border-radius: 99px; background: var(--tc); flex-shrink: 0; }
+.tg-t { flex: 1; min-width: 0; }
+.tg-t b { display: block; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tg-t span { font-size: 12.5px; color: var(--muted); }
+.due { font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: var(--sunk); color: var(--ink); white-space: nowrap; }
+.due.soon { background: color-mix(in srgb, var(--warn) 18%, var(--surface)); color: var(--warn); }
+.tgroup .tasks { padding-left: 20px; }
+.tgroup .tasks li { border-bottom: 0; padding: 5px 4px; }
+.tasks li.ticking span { text-decoration: line-through; color: var(--muted); }
+.tasks li { transition: opacity .3s; } .tasks li.ticking { opacity: .5; }
+
+/* programme reports */
+.replist { display: grid; gap: 8px; }
+.reprow { display: flex; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 11px 14px; }
+.reprow .dot { width: 10px; height: 10px; border-radius: 99px; background: var(--tc); flex-shrink: 0; }
+.reprow .grow { flex: 1; min-width: 0; }
+.reprow b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.reprow .note { margin: 0; }
+.sheet.wide { max-width: 1060px; }
+.rp-grid { display: grid; gap: 18px; }
+@media (min-width: 900px) { .rp-grid { grid-template-columns: minmax(0, 1fr) minmax(0, .92fr); align-items: start; } .rp-prev { position: sticky; top: 0; } }
+.rp-prev .caption { max-height: 62vh; overflow-y: auto; }
+.rl-row { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; }
+.rl-row .n { width: 22px; text-align: right; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+.rl-row input { flex: 1; border: 1px solid var(--line); background: var(--paper); border-radius: 8px; padding: 7px 9px; min-width: 0; }
+.rl-row .rm { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 18px; padding: 4px 8px; }
+.rl-row.add input { border-style: dashed; background: transparent; }
+.rp-photos { display: flex; flex-wrap: wrap; gap: 8px; }
+.rp-photos figure { position: relative; margin: 0; width: 86px; height: 86px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+.rp-photos img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rp-photos button { position: absolute; top: 4px; right: 4px; width: 24px; height: 24px; border-radius: 99px; border: 0; background: rgba(0,0,0,.6); color: #fff; cursor: pointer; line-height: 1; font-size: 16px; }
+.rp-photos .addph { width: 86px; height: 86px; border: 1.5px dashed var(--line); border-radius: 10px; display: grid; place-content: center; text-align: center; color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer; gap: 2px; }
+.rp-photos .addph .ic { margin: 0 auto; }
+
 /* report */
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
 .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; box-shadow: var(--shadow); }
@@ -427,6 +487,7 @@ const ICONS = {
   share: "M12 3.5v12M7.5 8 12 3.5 16.5 8M5 12.5v7h14v-7",
   copy: "M8 8h11v12H8zM5 16V4h11",
   edit: "M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4",
+  plus: "M12 5v14M5 12h14",
   timeline: "M2 12h20M6 12V6.5M12 12v5.5M18 12V6.5M6 4.5h.01M12 19.5h.01M18 4.5h.01",
   left: "M15 5l-7 7 7 7",
   right: "M9 5l7 7-7 7",
@@ -461,6 +522,11 @@ const typeLabel = ev => ev.type === "other" && ev.typeLabel ? ev.typeLabel : typ
 /* ---------- formatting ---------- */
 const fmtTime = t => { if (!t) return ""; const [h, m] = t.split(":").map(Number); const ap = h >= 12 ? "PM" : "AM"; return `${h % 12 || 12}:${pad2(m)} ${ap}`; };
 const timeRange = ev => ev.start && ev.end ? `${fmtTime(ev.start)} – ${fmtTime(ev.end)}` : fmtTime(ev.start);
+const HARI = ["Ahad", "Isnin", "Selasa", "Rabu", "Khamis", "Jumaat", "Sabtu"];
+const BULAN = ["Januari", "Februari", "Mac", "April", "Mei", "Jun", "Julai", "Ogos", "September", "Oktober", "November", "Disember"];
+const fmtDateMs = s => { if (!s) return ""; const d = toDate(s); return `${HARI[d.getDay()]}, ${d.getDate()} ${BULAN[d.getMonth()]} ${d.getFullYear()}`; };
+const fmtTimeMs = t => { if (!t) return ""; const [h, m] = t.split(":").map(Number); const per = h < 12 ? "pagi" : h < 14 ? "tengah hari" : h < 19 ? "petang" : "malam"; return `${h % 12 || 12}.${pad2(m)} ${per}`; };
+const timeRangeMs = ev => ev.start && ev.end ? `${fmtTimeMs(ev.start)} – ${fmtTimeMs(ev.end)}` : fmtTimeMs(ev.start);
 const fmtDateLong = s => s ? toDate(s).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) : "";
 const fmtDateShort = s => s ? toDate(s).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" }) : "No date yet";
 function hijri(s) {
@@ -574,15 +640,18 @@ function viewHome() {
       <div class="acts"><button class="btn primary" type="button" data-poster="${esc(next.id)}">${icon("image")}Make poster</button><button class="btn" type="button" data-open="${esc(next.id)}">${icon("edit")}Open</button><button class="btn" type="button" data-caption="${esc(next.id)}">${icon("copy")}Copy announcement</button></div>
     </section>`;
   }
-  // to-dos from programmes in the next 45 days
-  const todo = [];
-  up.filter(e => daysUntil(e.date) <= 45).forEach(e => (e.tasks || []).forEach(t => { if (!t.done) todo.push({ e, t }); }));
-  const left = h ? "" : "";
-  h += `<div class="grid two" style="margin-top:6px">`;
-  h += `<div><h2 class="sec">To do <small>${todo.length ? todo.length + " open" : "all clear"}</small></h2><div class="card">${todo.length ? `<ul class="tasks">${todo.slice(0, 10).map(({ e, t }) => `<li><label><input type="checkbox" data-tick="${esc(e.id)}|${esc(t.id)}"><span>${esc(t.text)}<small>${esc(e.title || "Untitled")} · ${esc(countdown(e.date))}</small></span></label></li>`).join("")}</ul>${todo.length > 10 ? `<p class="note">and ${todo.length - 10} more in the programmes below.</p>` : ""}` : `<p class="muted" style="margin:0">Nothing left on the checklists for the coming weeks. Alhamdulillah.</p>`}</div></div>`;
-  const recent = sorted(state.events.filter(e => isPast(e) && daysUntil(e.date) >= -30 && e.status !== "cancelled" && e.status !== "done"), -1);
-  h += `<div><h2 class="sec">How did it go? <small>record attendance</small></h2>${recent.length ? `<div class="evlist">${recent.slice(0, 4).map(e => `<div class="card" style="display:flex;gap:10px;align-items:center;padding:12px 14px"><div style="flex:1;min-width:0"><b>${esc(e.title || "Untitled")}</b><div class="note">${esc(fmtDateShort(e.date))} · ${esc(countdown(e.date))}</div></div><button class="btn small primary" type="button" data-open="${esc(e.id)}" data-focus="after">Record</button></div>`).join("")}</div>` : `<div class="card"><p class="muted" style="margin:0">Programmes from the last 30 days that aren't marked Done show up here, so you can note attendance and lessons learnt.</p></div>`}</div>`;
-  h += `</div>`;
+  // to-dos from programmes in the next 45 days, grouped by programme, folded away until opened
+  const groups = up.filter(e => daysUntil(e.date) <= 45).map(e => ({ e, open: (e.tasks || []).filter(t => !t.done) })).filter(g => g.open.length);
+  const total = groups.reduce((a, g) => a + g.open.length, 0);
+  let todoOpen = false; try { todoOpen = localStorage.getItem("dakwah-todo-open") === "1"; } catch (_) {}
+  h += `<details class="todo" id="todo" ${todoOpen && total ? "open" : ""}><summary>
+    <span class="todo-ic">${icon("check")}</span>
+    <span class="todo-h"><b>To do</b><span>${total ? `${groups.length} programme${groups.length === 1 ? "" : "s"} in the next 45 days` : "Nothing left for the coming weeks. Alhamdulillah."}</span></span>
+    <span class="todo-count ${total ? "" : "zero"}">${total}</span>${total ? `<span class="chev" aria-hidden="true"></span>` : ""}</summary>
+    ${total ? `<div class="todo-body">${groups.map(({ e, open }) => { const p = taskProg(e), dd = daysUntil(e.date); return `<div class="tgroup" style="--tc:${tcol(e)}">
+      <div class="tg-head"><i class="dot"></i><div class="tg-t"><b>${esc(e.title || "Untitled")}</b><span>${esc(fmtDateShort(e.date))} · ${p.done} of ${p.all} done</span></div><span class="due ${dd <= 3 ? "soon" : ""}">${esc(countdown(e.date))}</span><button class="btn small ghost" type="button" data-open="${esc(e.id)}">Open</button></div>
+      <ul class="tasks">${open.map(t => `<li><label><input type="checkbox" data-tick="${esc(e.id)}|${esc(t.id)}"><span>${esc(t.text)}</span></label></li>`).join("")}</ul></div>`; }).join("")}</div>` : ""}
+  </details>`;
   const rest = up.slice(next ? 1 : 0);
   h += `<h2 class="sec">Coming up <small>${up.length} programme${up.length === 1 ? "" : "s"}</small></h2>`;
   h += rest.length ? `<div class="evlist">${rest.map(evCard).join("")}</div>` : `<p class="muted">Nothing else scheduled yet.</p>`;
@@ -781,6 +850,9 @@ function viewReport() {
   const maxM = Math.max(1, ...months);
   const rows = sorted(held, -1);
   return `<div class="toolbar"><label class="muted" for="ry">Year</label><select id="ry">${years.map(v => `<option ${v === state.reportYear ? "selected" : ""}>${v}</option>`).join("")}</select><div class="spacer"></div><button class="btn small" type="button" id="csv">${icon("download")}Export CSV</button></div>
+  <h2 class="sec" style="margin-top:4px">Programme reports</h2>
+  ${rows.length ? `<div class="replist">${rows.slice(0, state.repAll ? 999 : 6).map(e => { const done = reportReady(e); return `<div class="reprow" style="--tc:${tcol(e)}"><i class="dot"></i><div class="grow"><b>${esc(e.title || "Untitled")}</b><p class="note">${esc(fmtDateShort(e.date))} · ${esc(typeLabel(e))}${e.report && (e.report.photos || []).length ? ` · ${e.report.photos.length} photo${e.report.photos.length === 1 ? "" : "s"}` : ""}</p></div>${done ? `<span class="chip st-done">Report ready</span>` : ""}<button class="btn small ${done ? "" : "primary"}" type="button" data-report="${esc(e.id)}">${icon(done ? "edit" : "plus")}${done ? "Open" : "Write report"}</button></div>`; }).join("")}</div>${rows.length > 6 && !state.repAll ? `<button class="btn small ghost" type="button" id="rep-all" style="margin-top:8px">Show all ${rows.length}</button>` : ""}` : `<p class="muted">Programmes you've held show up here, ready for a report.</p>`}
+  <h2 class="sec">${y} at a glance</h2>
   <div class="stats">
     <div class="stat"><b>${held.length}</b><span>programmes held</span></div>
     <div class="stat"><b>${planned.length}</b><span>still planned this year</span></div>
@@ -802,9 +874,142 @@ function exportCSV() {
 }
 function download(blob, name) { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
 
+/* ---------- programme report writer ---------- */
+const REP_LISTS = [["penggerak", "Penggerak", "-"], ["pengintegrasi", "Pengintegrasi", "-"], ["mt", "Mt terlibat", "1."], ["madu", "Mad'u baru", "1."]];
+const REP_DOA = "Doakan moga Mt dapat dibina menjadi Dai'e yang muntijah.";
+const masaH = ev => ev.start ? ev.start.replace(":", "") + "H" + (ev.end ? "-" + ev.end.replace(":", "") + "H" : "") : (ev.timeNote || "");
+function reportDefaults(ev) {
+  return { heading: "REPORTING " + (ev.title || "PROGRAM").toUpperCase(), tarikh: ev.date ? toDate(ev.date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : "",
+    masa: masaH(ev), tempat: ev.venue || "", penggerak: [], pengintegrasi: [], mt: [], madu: [], cta: "", story: ev.reflection || "", doa: REP_DOA, photos: [] };
+}
+const reportReady = ev => !!(ev.report && (ev.report.story || "").trim());
+function reportText(r) {
+  const B = [], line = (k, v) => v && v.trim() ? `📍${k} : ${v.trim()}` : "";
+  if (r.heading.trim()) B.push(r.heading.trim());
+  const info = [line("Tarikh", r.tarikh), line("Masa", r.masa), line("Tempat", r.tempat)].filter(Boolean);
+  if (info.length) B.push(info.join("\n"));
+  for (const [k, label, mark] of REP_LISTS) {
+    const items = (r[k] || []).map(x => x.trim()).filter(Boolean);
+    if (items.length) B.push(`📍${label}:\n` + items.map((x, i) => mark === "-" ? `- ${x}` : `${i + 1}. ${x}`).join("\n"));
+  }
+  if (r.cta.trim()) B.push(`📍CTA: ${r.cta.trim()}`);
+  (r.story || "").split(/\n+/).map(x => x.trim()).filter(Boolean).forEach(x => B.push(x));
+  if (r.doa.trim()) B.push(r.doa.trim());
+  const sig = (state.settings.reportSig || "").trim();
+  if (sig) B.push(sig);
+  return B.join("\n\n");
+}
+async function reportFiles(ev) {
+  const r = ev.report || {}, out = [];
+  for (const [i, k] of (r.photos || []).entries()) {
+    const data = await photoDB.get(k); if (!data) continue;
+    const b = await (await fetch(data)).blob();
+    out.push(new File([b], `${slug(ev.title)}-${i + 1}.jpg`, { type: b.type || "image/jpeg" }));
+  }
+  return out;
+}
+function openReport(id) {
+  const ev = state.events.find(x => x.id === id); if (!ev) return;
+  const r = { ...reportDefaults(ev), ...(ev.report || {}) };
+  REP_LISTS.forEach(([k]) => { r[k] = [...(r[k] || [])]; }); r.photos = [...(r.photos || [])];
+  const root = $("#modal-root"), lastFocus = document.activeElement;
+  const fld = (k, label, cls = "") => `<div class="field ${cls}"><label for="r-${k}">${label}</label><input id="r-${k}" data-r="${k}" value="${esc(r[k])}"></div>`;
+  const listHTML = k => (r[k].map((v, i) => `<div class="rl-row"><span class="n">${REP_LISTS.find(x => x[0] === k)[2] === "-" ? "–" : i + 1 + "."}</span><input data-rli="${k}|${i}" value="${esc(v)}" aria-label="Name ${i + 1}"><button class="rm" type="button" data-rlrm="${k}|${i}" aria-label="Remove">×</button></div>`).join("")
+    + `<div class="rl-row add"><span class="n">+</span><input data-rladd="${k}" placeholder="${r[k].length ? "Add another" : k === "madu" ? "e.g. Aflah, 1st Year Econs" : "Type a name"}, then Enter"></div>`);
+  root.innerHTML = `<div class="scrim" id="scrim"><div class="sheet wide" role="dialog" aria-modal="true" aria-labelledby="r-title">
+    <div class="sheet-head"><div style="flex:1;min-width:0"><div class="kick">Programme report · saves as you type</div><h2 id="r-title">${esc(ev.title || "Untitled")}</h2></div><button class="x" type="button" id="r-close" aria-label="Close">×</button></div>
+    <div class="sheet-body"><div class="rp-grid"><div>
+      <fieldset><legend>Programme</legend><div class="fgrid">${fld("heading", "Heading")}${fld("tarikh", "Tarikh", "t")}${fld("masa", "Masa", "t")}${fld("tempat", "Tempat", "t")}</div></fieldset>
+      <fieldset><legend>People</legend><div class="fgrid">${REP_LISTS.map(([k, label]) => `<div class="field h"><label>${esc(label)}</label><div data-rl="${k}">${listHTML(k)}</div></div>`).join("")}
+        <div class="field"><label for="r-cta">CTA</label><input id="r-cta" data-r="cta" value="${esc(r.cta)}" placeholder="e.g. Alpha Bros and Taklim"></div></div></fieldset>
+      <fieldset><legend>What happened</legend><div class="fgrid">
+        <div class="field"><label for="r-story">Cerita. Each line becomes its own paragraph.</label><textarea id="r-story" data-r="story" rows="7" placeholder="Semalam bimbing Mt untuk susun pengumpulan iftar…&#10;Setelah iftar, kami solat isya' dan diteruskan dengan taklim ringkas…">${esc(r.story)}</textarea></div>
+        <div class="field"><label for="r-doa">Doa</label><input id="r-doa" data-r="doa" value="${esc(r.doa)}"></div>
+        <div class="field"><label for="r-sig">Signature <span class="note">(saved for every report)</span></label><textarea id="r-sig" rows="4" placeholder="Your name&#10;Programme, university&#10;Role">${esc(state.settings.reportSig || "")}</textarea></div>
+      </div></fieldset>
+      <fieldset><legend>Photos</legend><div class="rp-photos" id="r-photos"></div><input id="r-photo" type="file" accept="image/*" multiple hidden><p class="note">Kept on this device. Share sends them along with the text.</p></fieldset>
+      <fieldset><legend>Records</legend><div class="fgrid">
+        <div class="field t keep"><label for="r-att">How many came?</label><input id="r-att" type="number" min="0" inputmode="numeric" value="${esc(ev.attendance || "")}"></div>
+        <div class="field" style="justify-content:flex-end"><label class="check"><input type="checkbox" id="r-done" ${ev.status === "done" ? "checked" : ""}>Mark this programme as done</label></div>
+      </div></fieldset>
+    </div>
+    <div class="rp-prev"><h4 class="note" style="margin:0 0 6px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)">Preview</h4><div class="caption" id="r-prev"></div></div></div></div>
+    <div class="sheet-foot"><button class="btn primary" type="button" id="r-share">${icon("share")}Share text &amp; photos</button><button class="btn" type="button" id="r-copy">${icon("copy")}Copy text</button><div class="spacer"></div><button class="btn ghost" type="button" id="r-done-btn">Done</button></div>
+  </div></div>`;
+  let saveT = 0;
+  const save = () => { ev.report = { ...r }; ev.updatedAt = nowIso(); persist(); };
+  const changed = () => { $("#r-prev").textContent = reportText(r); clearTimeout(saveT); saveT = setTimeout(save, 300); };
+  const paintList = (k, focusAdd) => { $(`[data-rl="${k}"]`).innerHTML = listHTML(k); changed(); if (focusAdd) $(`[data-rladd="${k}"]`).focus(); };
+  const paintPhotos = async () => {
+    const box = $("#r-photos"); if (!box) return;
+    const srcs = await Promise.all(r.photos.map(k => photoDB.get(k)));
+    box.innerHTML = r.photos.map((k, i) => srcs[i] ? `<figure><img src="${esc(srcs[i])}" alt="Photo ${i + 1}"><button type="button" data-rprm="${esc(k)}" aria-label="Remove photo">×</button></figure>` : "").join("")
+      + (r.photos.length < 8 ? `<label class="addph" for="r-photo">${icon("image")}Add photos</label>` : "");
+  };
+  const close = () => { clearTimeout(saveT); save(); root.innerHTML = ""; document.removeEventListener("keydown", onKey); render(); if (lastFocus && lastFocus.focus) lastFocus.focus(); };
+  const onKey = e => { if (e.key === "Escape") close(); };
+  document.addEventListener("keydown", onKey);
+  $("#scrim").addEventListener("mousedown", e => { if (e.target.id === "scrim") close(); });
+  $("#r-close").onclick = close; $("#r-done-btn").onclick = close;
+  const body = root.querySelector(".sheet-body");
+  body.addEventListener("input", e => {
+    const t = e.target;
+    if (t.dataset.r) { r[t.dataset.r] = t.value; changed(); }
+    else if (t.dataset.rli) { const [k, i] = t.dataset.rli.split("|"); r[k][+i] = t.value; changed(); }
+    else if (t.id === "r-sig") { state.settings.reportSig = t.value; touchSettings(); changed(); }
+    else if (t.id === "r-att") { ev.attendance = t.value; changed(); }
+  });
+  body.addEventListener("keydown", e => {
+    const t = e.target; if (e.key !== "Enter") return;
+    if (t.dataset.rladd) { e.preventDefault(); const v = t.value.trim(); if (v) { r[t.dataset.rladd].push(v); paintList(t.dataset.rladd, true); } }
+    else if (t.dataset.rli) { e.preventDefault(); const [k] = t.dataset.rli.split("|"); $(`[data-rladd="${k}"]`).focus(); }
+  });
+  body.addEventListener("click", async e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.rlrm) { const [k, i] = b.dataset.rlrm.split("|"); r[k].splice(+i, 1); paintList(k); }
+    else if (b.dataset.rprm) { await photoDB.del(b.dataset.rprm); r.photos = r.photos.filter(x => x !== b.dataset.rprm); changed(); paintPhotos(); }
+  });
+  body.addEventListener("change", async e => {
+    const t = e.target;
+    if (t.id === "r-done") { ev.status = t.checked ? "done" : (ev.status === "done" ? "confirmed" : ev.status); changed(); }
+    if (t.id === "r-photo" && t.files.length) {
+      for (const f of [...t.files].slice(0, 8 - r.photos.length)) {
+        try { const k = `rep:${ev.id}:${uid()}`; await photoDB.put(k, await resizeImage(f, 1600)); r.photos.push(k); } catch (_) { toast("Couldn't read one of the images"); }
+      }
+      t.value = ""; changed(); paintPhotos();
+    }
+  });
+  $("#r-copy").onclick = () => copyText(reportText(r), "Report copied. Paste it in WhatsApp.");
+  $("#r-share").onclick = async () => {
+    save(); const text = reportText(r), files = await reportFiles(ev);
+    const data = files.length ? { text, files } : { text };
+    if (navigator.canShare && navigator.canShare(data)) { try { await navigator.share(data); } catch (_) {} return; }
+    files.forEach(f => download(f, f.name)); copyText(text, files.length ? "Text copied and photos downloaded. Paste the text, then attach the photos." : "Report copied");
+  };
+  changed(); paintPhotos();
+  setTimeout(() => { const f = r.penggerak.length ? $("#r-story") : $('[data-rladd="penggerak"]'); f && f.focus({ preventScroll: true }); }, 40);
+}
+
 /* ---------- announcement text / calendar ---------- */
+const CAP_CLOSE = { iftar: "Jom hidupkan sunnah, eratkan ukhuwah!", qiyam: "Jom hidupkan malam, dekatkan diri dengan Allah!", hiking: "Jom keluar, eratkan ukhuwah sambil menikmati ciptaan Allah!", sports: "Jom sihatkan badan, eratkan ukhuwah!", charity: "Jom sama-sama hulurkan bantuan!" };
+const capClose = ev => CAP_CLOSE[ev.type] || "Jom datang beramai-ramai, ajak kawan sekali!";
+function captionMs(ev, o) {
+  const emo = { talk: "🎤", hiking: "⛰️", iftar: "🌙", usrah: "📖", qiyam: "✨", charity: "🤝", sports: "⚽", other: "📌" }[ev.type] || "📌", L = [];
+  L.push(`${emo} *${(ev.title || "Program").toUpperCase()}*`, "");
+  const intro = (o.capIntro || ev.theme || "").trim(); if (intro) L.push(intro, "");
+  if (ev.speaker) L.push(`🎙️ Bersama ${ev.speaker}`);
+  if (ev.date) L.push(`📅 ${fmtDateMs(ev.date)}`);
+  if (ev.timeNote || ev.start) L.push(`🕰️ ${ev.timeNote || timeRangeMs(ev)}`);
+  if (ev.venue) L.push(`📍 ${ev.venue}`);
+  L.push(`💰 ${ev.fee || "Percuma"}`);
+  L.push("", (o.capClose || capClose(ev)).trim());
+  if (ev.regUrl) L.push("", "🔗 Daftar di sini:", ev.regUrl);
+  if (ev.contact) L.push("", `📞 ${ev.contact}`);
+  return L.join("\n");
+}
 function caption(ev) {
-  const T = typeOf(ev), L = [];
+  const T = typeOf(ev), L = [], po = posterOpts(ev);
+  if (po.lang === "ms") return captionMs(ev, po);
   const emo = { talk: "🎤", hiking: "⛰️", iftar: "🌙", usrah: "📖", qiyam: "✨", charity: "🤝", sports: "⚽", other: "📌" }[ev.type] || "📌";
   L.push(`${emo} *${(ev.title || "Untitled programme").toUpperCase()}*`);
   if (ev.theme) L.push(`_${ev.theme}_`);
@@ -1135,6 +1340,7 @@ function formBody() {
   <fieldset id="sec-after"><legend>After the programme</legend><div class="fgrid">
       ${field("attendance", "How many came?", "t keep", "number", 'min="0" inputmode="numeric"')}
       <div class="field"><label for="f-reflection">Reflection: what went well, what to improve</label><textarea id="f-reflection" data-f="reflection">${esc(d.reflection)}</textarea></div>
+      ${draftIsNew ? "" : `<div class="field"><div class="quick"><button class="btn small primary" type="button" id="e-report">${icon("edit")}${reportReady(d) ? "Open report" : "Write report"}</button><span class="note" style="align-self:center">In your report format, with photos, ready to share.</span></div></div>`}
   </div></fieldset>
   <fieldset id="sec-notes"><legend>Notes</legend><div class="field"><textarea id="f-notes" data-f="notes" placeholder="Things to bring, contacts, ideas…">${esc(d.notes)}</textarea></div></fieldset>
   ${d.date && !draftIsNew ? `<div class="quick"><a class="btn small" href="${esc(googleCal(d))}" target="_blank" rel="noopener">${icon("cal")}Add to Google Calendar</a><button class="btn small" type="button" id="e-ics">${icon("download")}Calendar file (.ics)</button>${d.mapUrl ? `<a class="btn small" href="${esc(d.mapUrl)}" target="_blank" rel="noopener">${icon("pin")}Open map</a>` : ""}</div>` : ""}`;
@@ -1189,6 +1395,7 @@ function bindEditorBody() {
     else if (b.id === "t-defaults") { draft.tasks = typeOf(draft).tasks.map(text => ({ id: uid(), text, done: false })); keep(); }
     else if (b.id === "b-add") { draft.budget.push({ id: uid(), item: "", amount: "" }); keep(); const last = $$("[data-bitem]").pop(); last && last.focus(); }
     else if (b.id === "e-ics") icsFile(draft);
+    else if (b.id === "e-report") saveDraft(saved => openReport(saved.id));
   });
   // the stepper sits in the header
   $("#e-head").addEventListener("click", e => { const b = e.target.closest("[data-wgo]"); if (b && wiz) goStep(+b.dataset.wgo); });
@@ -1232,9 +1439,11 @@ const PALETTES = {
   sand:    { name: "Sand",    bg: "#5a3a22", bg2: "#8a5c36", ink: "#fbf4e8", soft: "#ecdcc6", accent: "#f2c879", paper: "#f6eddd", paperInk: "#4a2f1a" },
   maroon:  { name: "Maroon",  bg: "#4b1222", bg2: "#7d2239", ink: "#fbf1ec", soft: "#ecccd2", accent: "#e7c06b", paper: "#f8eee9", paperInk: "#4b1222" },
   sea:     { name: "Sea",     bg: "#0b3946", bg2: "#13697f", ink: "#eef8f7", soft: "#c2e2e2", accent: "#8fe0c9", paper: "#eef6f4", paperInk: "#0b3946" },
+  crimson: { name: "Crimson", bg: "#7d1d1d", bg2: "#a8322a", ink: "#fbf1e4", soft: "#f0d2c4", accent: "#e3a32b", paper: "#f7ead0", paperInk: "#8e1f1f" },
   ink:     { name: "Ink",     bg: "#151515", bg2: "#333333", ink: "#f5f5f2", soft: "#cfcfca", accent: "#e9d8a6", paper: "#f5f4ef", paperInk: "#151515" },
 };
-const TEMPLATES = { classic: "Classic", arch: "Arch", photo: "Photo", bold: "Bold" };
+const TEMPLATES = { classic: "Classic", arch: "Arch", photo: "Photo", bold: "Bold", retro: "Retro" };
+const QUOTES = [{ q: "Amalan yang paling dicintai oleh Allah ialah amalan yang dilakukan secara berterusan walaupun sedikit.", src: "Sahih al-Bukhari 6465" }];
 const ARABIC = { none: "", bismillah: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ", salam: "السَّلَامُ عَلَيْكُمْ", custom: "" };
 const F = { serif: '"Fraunces", Georgia, serif', sans: '"Plus Jakarta Sans", system-ui, sans-serif', ar: '"Amiri", "Traditional Arabic", serif', bold: '"Anton", Impact, "Arial Narrow", sans-serif' };
 const fnt = (w, size, fam, style = "") => `${style} ${w} ${Math.round(size)}px ${fam}`.trim();
@@ -1242,24 +1451,25 @@ const fnt = (w, size, fam, style = "") => `${style} ${w} ${Math.round(size)}px $
 function posterOpts(ev) {
   const T = typeOf(ev);
   return { template: "classic", size: "portrait", palette: T.palette, arabic: "bismillah", arabicCustom: "", label: "", speakerLabel: "", tagline: "",
-    hijri: ev.type === "iftar" || ev.type === "qiyam", showFee: true, showOrg: true, ...(ev.poster || {}) };
+    hijri: ev.type === "iftar" || ev.type === "qiyam", showFee: true, showOrg: true, lang: "en", quote: "", quoteSrc: "", qr: true, capIntro: "", capClose: "", ...(ev.poster || {}) };
 }
 function posterData(ev, o) {
   const T = typeOf(ev);
   const rows = [];
-  if (ev.date) rows.push({ icon: "cal", main: fmtDateLong(ev.date), sub: o.hijri ? hijri(ev.date) : "" });
-  if (ev.start || ev.timeNote) rows.push({ icon: "clock", main: ev.start ? timeRange(ev) : ev.timeNote, sub: ev.start ? ev.timeNote : "" });
+  const ms = o.lang === "ms";
+  if (ev.date) rows.push({ icon: "cal", main: ms ? fmtDateMs(ev.date) : fmtDateLong(ev.date), sub: o.hijri ? hijri(ev.date) : "" });
+  if (ev.start || ev.timeNote) rows.push({ icon: "clock", main: ev.start ? (ms ? timeRangeMs(ev) : timeRange(ev)) : ev.timeNote, sub: ev.start ? ev.timeNote : "" });
   if (ev.venue || ev.address) rows.push({ icon: "pin", main: ev.venue || ev.address, sub: ev.venue ? ev.address : "" });
   const foot = [];
   if (ev.contact) foot.push(ev.contact);
-  if (ev.regUrl) foot.push("Register: " + shortUrl(ev.regUrl));
+  if (ev.regUrl) foot.push((ms ? "Daftar: " : "Register: ") + shortUrl(ev.regUrl));
   return {
     arabic: o.arabic === "custom" ? o.arabicCustom : ARABIC[o.arabic] || "",
     label: o.label || (ev.type === "other" && ev.typeLabel ? ev.typeLabel : T.poster),
     short: (o.label || (ev.type === "other" && ev.typeLabel) || T.short).toUpperCase(),
-    title: ev.title || "Programme title", theme: ev.theme, speaker: ev.speaker, speakerLabel: o.speakerLabel || T.speakerLabel,
-    rows, tagline: o.tagline || (ev.audience ? "Open to " + ev.audience.replace(/^open to\s*/i, "") : ""),
-    fee: o.showFee ? (ev.fee || "Free entry") : "", foot, org: o.showOrg ? state.settings.org : "", typeIcon: T.icon,
+    title: ev.title || "Programme title", theme: ev.theme, speaker: ev.speaker, speakerLabel: o.speakerLabel || (ms ? "Bersama" : T.speakerLabel),
+    rows, tagline: o.tagline || (ev.audience ? (ms ? "Terbuka kepada " : "Open to ") + ev.audience.replace(/^open to\s*/i, "") : ""),
+    fee: o.showFee ? (ev.fee || (ms ? "Percuma" : "Free entry")) : "", foot, org: o.showOrg ? state.settings.org : "", typeIcon: T.icon,
   };
 }
 function wrapText(ctx, text, maxW) {
@@ -1425,6 +1635,54 @@ function footerText(ctx, d, x, y, w, s, colorMain, colorSub, align) {
   ctx.restore();
 }
 
+function drawStar(ctx, x, y, r, color) {
+  ctx.save(); ctx.fillStyle = color;
+  for (const rot of [0, Math.PI / 4]) { ctx.beginPath(); for (let i = 0; i < 4; i++) { const a = rot + i * Math.PI / 2; const px = x + r * Math.cos(a), py = y + r * Math.sin(a); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.closePath(); ctx.fill(); }
+  ctx.restore();
+}
+// the giant title, bent into a gentle arch: drawn flat, then copied across in thin vertical slices lifted along a curve
+function archTitle(ctx, text, cx, top, maxW, big, color, s) {
+  const words = text.split(/\s+/).filter(Boolean);
+  ctx.font = fnt(400, 100, F.bold);
+  let lines = [text], size = Math.min(big, 100 * maxW / ctx.measureText(text).width);
+  if (size < big * .62 && words.length > 1) {
+    let best = null;
+    for (let i = 1; i < words.length; i++) { const a = words.slice(0, i).join(" "), b = words.slice(i).join(" "), w = Math.max(ctx.measureText(a).width, ctx.measureText(b).width); if (!best || w < best.w) best = { w, l: [a, b] }; }
+    const s2 = Math.min(big * .82, 100 * maxW / best.w);
+    if (s2 > size) { size = s2; lines = best.l; }
+  }
+  let y = top; const amp = size * .2, step = Math.max(1, Math.round(2 * s));
+  lines.forEach((line, li) => {
+    ctx.font = fnt(400, size, F.bold);
+    const m = ctx.measureText(line), asc = m.actualBoundingBoxAscent || size * .8, desc = m.actualBoundingBoxDescent || size * .05;
+    const ow = Math.ceil(m.width + 8), oh = Math.ceil(asc + desc + 8);
+    const off = document.createElement("canvas"); off.width = ow; off.height = oh;
+    const o = off.getContext("2d"); o.font = fnt(400, size, F.bold); o.fillStyle = color; o.textBaseline = "alphabetic"; o.fillText(line, 4, asc + 4);
+    const a = li === 0 ? amp : amp * .55, x0 = cx - ow / 2;
+    for (let x = 0; x < ow; x += step) { const u = (x + step / 2) / ow * 2 - 1, dy = a * (1 - u * u); ctx.drawImage(off, x, 0, step, oh, x0 + x, y + a - dy, step + .6, oh); }
+    y += a + oh * .92;
+  });
+  return y - top;
+}
+function gingham(ctx, x, y, w, h, color, paper, s) {
+  const inset = h * .45, path = () => { ctx.beginPath(); ctx.moveTo(x + inset, y); ctx.lineTo(x + w - inset, y); ctx.lineTo(x + w, y + h); ctx.lineTo(x, y + h); ctx.closePath(); };
+  ctx.save(); path(); ctx.fillStyle = paper; ctx.fill(); ctx.clip();
+  const c = 26 * s; ctx.fillStyle = hexA(color, .22);
+  for (let i = 0; x + i * c < x + w; i += 2) ctx.fillRect(x + i * c, y, c, h);
+  for (let j = 0; y + j * c < y + h; j += 2) ctx.fillRect(x, y + j * c, w, c);
+  ctx.restore(); path(); ctx.strokeStyle = hexA(color, .7); ctx.lineWidth = 2.5 * s; ctx.stroke();
+}
+function loadQR() {
+  if (window.qrcode) return Promise.resolve(window.qrcode);
+  return loadQR.p || (loadQR.p = new Promise(res => { const sc = document.createElement("script"); sc.src = "qrcode.js"; sc.onload = () => res(window.qrcode || null); sc.onerror = () => { loadQR.p = null; res(null); }; document.head.appendChild(sc); }));
+}
+function drawQR(ctx, qrf, text, x, y, size, fg, bg, s) {
+  let q; try { q = qrf(0, "M"); q.addData(text); q.make(); } catch (_) { return; }
+  const n = q.getModuleCount(), quiet = 2, cell = size / (n + quiet * 2);
+  ctx.fillStyle = bg; rrect(ctx, x, y, size, size, 12 * s); ctx.fill();
+  ctx.fillStyle = fg;
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) ctx.fillRect(x + (c + quiet) * cell, y + (r + quiet) * cell, cell + .5, cell + .5);
+}
 async function drawPoster(canvas, ev, o, assets) {
   const S = SIZES[o.size] || SIZES.portrait, W = S.w, H = S.h, s = W / 1080, P = PALETTES[o.palette] || PALETTES.emerald;
   canvas.width = W; canvas.height = H;
@@ -1474,6 +1732,81 @@ async function drawPoster(canvas, ev, o, assets) {
     footerText(ctx, d, pad, fy - 6 * s, W - 2 * pad, s, P.accent, P.ink, "left");
     stackDraw(ctx, d, { x: pad, w: W - 2 * pad, align: "left" }, dark, s, img ? H * .3 : pad * 2, fy - 90 * s, img ? "bottom" : "center", { titleFont: { fam: F.sans, w: 800, big: 112, small: 52, lh: 1.04 } });
   }
+  else if (o.template === "retro") {
+    const ink = P.paperInk, body = "#2a221e", ms = o.lang === "ms", cx = W / 2;
+    ctx.fillStyle = P.paper; ctx.fillRect(0, 0, W, H);
+    const vg = ctx.createRadialGradient(cx, H * .42, W * .25, cx, H * .42, H * .85); vg.addColorStop(0, "rgba(255,255,255,.22)"); vg.addColorStop(1, "rgba(110,70,30,.12)");
+    ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+    ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+    let y = pad * .7;
+    // ornament: an eight-point star between two rules
+    drawStar(ctx, cx, y + 16 * s, 17 * s, ink);
+    ctx.strokeStyle = hexA(ink, .55); ctx.lineWidth = 2 * s;
+    ctx.beginPath(); ctx.moveTo(cx - 150 * s, y + 16 * s); ctx.lineTo(cx - 36 * s, y + 16 * s); ctx.moveTo(cx + 36 * s, y + 16 * s); ctx.lineTo(cx + 150 * s, y + 16 * s); ctx.stroke();
+    y += 44 * s;
+    if (d.label) { ctx.font = fnt(800, 28 * s, F.sans); spaced(ctx, 12 * s); ctx.fillStyle = ink; ctx.fillText(d.label.toUpperCase(), cx + 6 * s, y + 28 * s); spaced(ctx, 0); y += 48 * s; }
+    y += 6 * s;
+    y += archTitle(ctx, d.title.toUpperCase(), cx, y, W - 2 * pad + 30 * s, (o.size === "square" ? 190 : 250) * s, ink, s) + 26 * s;
+    // details
+    const lines = [];
+    if (d.speaker) lines.push({ t: `${d.speakerLabel} ${d.speaker}`, f: fnt(500, 32 * s, F.serif, "italic"), c: ink, h: 46 });
+    if (ev.date) lines.push({ t: ms ? fmtDateMs(ev.date) : fmtDateLong(ev.date), f: fnt(800, 44 * s, F.sans), c: body, h: 56 });
+    const tm = ev.timeNote || (ms ? timeRangeMs(ev) : timeRange(ev));
+    if (tm) lines.push({ t: tm, f: fnt(700, 38 * s, F.sans), c: body, h: 50 });
+    if (ev.venue) lines.push({ t: ev.venue, f: fnt(600, 30 * s, F.sans), c: hexA(body, .8), h: 42 });
+    if (o.showFee && ev.fee) lines.push({ t: ev.fee, f: fnt(800, 30 * s, F.sans), c: ink, h: 42 });
+    for (const l of lines) {
+      ctx.font = l.f; let sz = parseFloat(l.f.match(/(\d+)px/)[1]);
+      while (ctx.measureText(l.t).width > W - 2 * pad && sz > 16) { sz -= 2; ctx.font = l.f.replace(/\d+px/, sz + "px"); }
+      ctx.fillStyle = l.c; y += l.h * s; ctx.fillText(l.t, cx, y - 12 * s);
+    }
+    // bottom: quote on the left, QR on the right
+    const qrf = o.qr && ev.regUrl ? await loadQR() : null, quote = (o.quote || "").trim();
+    const orgH = d.org ? 44 * s : 0, qs = 176 * s;
+    const bh = qrf || quote ? qs + 40 * s : 0, by = H - pad * .6 - orgH - bh;
+    // illustration or photo, else a big icon over a gingham table
+    const iy0 = y + 24 * s, iy1 = (bh ? by : H - pad * .6 - orgH) - 26 * s, ih = iy1 - iy0, iw = W - 2 * pad;
+    if (ih > 110 * s) {
+      const img = assets.photo;
+      if (img) {
+        const r = Math.min(iw / img.width, ih / img.height), dw = img.width * r, dh = img.height * r;
+        ctx.save(); ctx.globalCompositeOperation = "multiply"; ctx.drawImage(img, cx - dw / 2, iy0 + (ih - dh) / 2, dw, dh); ctx.restore();
+      } else {
+        const th = Math.min(120 * s, ih * .36), isz = Math.min(ih - th - 14 * s, 340 * s, ih * .55);
+        const gh = th + (isz > 60 * s ? isz + 4 * s : 0), ty = iy0 + (ih - gh) / 2 + gh - th;
+        gingham(ctx, pad + 30 * s, ty, iw - 60 * s, th, ink, P.paper, s);
+        if (isz > 60 * s) drawIcon(ctx, d.typeIcon, cx - isz / 2, ty - isz - 4 * s, isz, ink, 1.15);
+      }
+    }
+    if (bh) {
+      const colW = qrf ? W - 2 * pad - qs - 44 * s : W - 2 * pad;
+      if (qrf) {
+        const qx = W - pad - qs;
+        drawQR(ctx, qrf, ev.regUrl, qx, by, qs, ink, "#fffaf0", s);
+        ctx.font = fnt(800, 24 * s, F.sans); ctx.fillStyle = ink; ctx.textAlign = "center"; spaced(ctx, 1 * s);
+        ctx.fillText(ms ? "Daftar sini" : "Register here", qx + qs / 2, by + qs + 32 * s); spaced(ctx, 0);
+      }
+      const al = qrf ? "left" : "center", tx = qrf ? pad : cx;
+      ctx.textAlign = al;
+      if (quote) {
+        const q = fit(ctx, quote, F.serif, 500, colW, 5, 32 * s, 20 * s, "italic"), lh = q.size * 1.3;
+        const blockH = q.lines.length * lh + (o.quoteSrc ? 40 * s : 0);
+        let qy = by + Math.max(0, (qs - blockH) / 2) + q.size;
+        ctx.fillStyle = body; ctx.font = fnt(500, q.size, F.serif, "italic");
+        q.lines.forEach(l => { ctx.fillText(l, tx, qy); qy += lh; });
+        if (o.quoteSrc) { ctx.font = fnt(800, 20 * s, F.sans); spaced(ctx, 2 * s); ctx.fillStyle = ink; ctx.fillText(o.quoteSrc.toUpperCase(), tx, qy + 14 * s); spaced(ctx, 0); }
+      } else if (d.foot.length || d.fee) {
+        ctx.font = fnt(700, 26 * s, F.sans); ctx.fillStyle = body;
+        const fl = [...(ev.contact ? [ev.contact] : []), ...(qrf ? [shortUrl(ev.regUrl)] : [])];
+        fl.forEach((l, i) => ctx.fillText(l, tx, by + qs / 2 + (i - (fl.length - 1) / 2) * 38 * s + 9 * s));
+      }
+    }
+    if (d.org) {
+      ctx.textAlign = "center"; ctx.font = fnt(800, 19 * s, F.sans); spaced(ctx, 5 * s); ctx.fillStyle = hexA(ink, .75);
+      ctx.fillText(d.org.toUpperCase(), cx, H - pad * .6); spaced(ctx, 0);
+    }
+    ctx.textAlign = "left";
+  }
   else { // bold
     const split = Math.round(H * (o.size === "square" ? .32 : o.size === "story" ? .36 : .4));
     ctx.fillStyle = P.accent; ctx.fillRect(0, 0, W, split);
@@ -1494,10 +1827,10 @@ async function drawPoster(canvas, ev, o, assets) {
 }
 function hexA(hex, a) { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; }
 async function fontsReady(ev, o) {
-  const d = posterData(ev, o), txt = [d.title, d.theme, d.speaker, d.label, d.tagline, d.org, ...d.rows.map(r => r.main + r.sub)].join(" ");
+  const d = posterData(ev, o), txt = [d.title, d.title.toUpperCase(), d.theme, d.speaker, d.label, d.label.toUpperCase(), d.tagline, d.org, o.quote, o.quoteSrc, ev.fee, ev.venue, ev.timeNote, ...d.rows.map(r => r.main + r.sub)].join(" ");
   try {
     await Promise.all([
-      document.fonts.load(`700 40px "Fraunces"`, txt), document.fonts.load(`italic 400 40px "Fraunces"`, txt),
+      document.fonts.load(`700 40px "Fraunces"`, txt), document.fonts.load(`italic 400 40px "Fraunces"`, txt), document.fonts.load(`italic 500 40px "Fraunces"`, txt),
       document.fonts.load(`800 40px "Plus Jakarta Sans"`, txt), document.fonts.load(`700 40px "Plus Jakarta Sans"`, txt), document.fonts.load(`600 40px "Plus Jakarta Sans"`, txt), document.fonts.load(`500 40px "Plus Jakarta Sans"`, txt),
       document.fonts.load(`400 40px "Anton"`, txt + d.short), d.arabic ? document.fonts.load(`700 40px "Amiri"`, d.arabic) : null,
     ]);
@@ -1519,6 +1852,15 @@ function viewPoster() {
       <div class="opt"><h4>Style</h4><div class="tpls">${Object.entries(TEMPLATES).map(([k, l]) => `<button type="button" data-tpl="${k}" aria-pressed="${o.template === k}"><canvas data-thumb="${k}" width="216" height="270"></canvas>${l}</button>`).join("")}</div></div>
       <div class="opt"><h4>Colours</h4><div class="swatches">${Object.entries(PALETTES).map(([k, p]) => `<button type="button" data-pal="${k}" aria-pressed="${o.palette === k}" title="${p.name}" aria-label="${p.name}" style="background:${p.bg}"><i style="background:${p.accent}"></i></button>`).join("")}</div></div>
       <div class="opt"><h4>Size</h4><div class="seg" role="group" style="flex-wrap:wrap">${Object.entries(SIZES).map(([k, z]) => `<button type="button" data-size="${k}" aria-pressed="${o.size === k}" title="${z.label}">${z.label.split(" ")[0] === "Instagram" ? "Post 4:5" : z.label.split(" ")[0] === "Story" ? "Story 9:16" : z.label.split(" ")[0] === "Square" ? "Square" : "A4 print"}</button>`).join("")}</div></div>
+      <div class="opt"><h4>Language</h4><div class="seg" role="group"><button type="button" data-lang="en" aria-pressed="${o.lang !== "ms"}">English</button><button type="button" data-lang="ms" aria-pressed="${o.lang === "ms"}">Bahasa Melayu</button></div><p class="note">Changes the date, time and fee words on the poster and the caption style.</p></div>
+      ${o.template === "retro" ? `<div class="opt"><h4>Illustration</h4><div class="quick"><label class="btn small" for="p-photo">${icon("image")}Choose picture</label><input id="p-photo" type="file" accept="image/*" hidden><button class="btn small ghost" type="button" id="p-photo-rm">Remove</button></div><p class="note">A line drawing on a white background blends into the paper. Without one, the poster shows a simple icon over a gingham table.</p></div>
+      <div class="opt"><h4>Quote &amp; registration</h4><div class="fgrid">
+        <div class="field"><label for="p-quote">Quote at the bottom</label><textarea id="p-quote" data-po="quote" rows="2" placeholder="A short hadith or ayah, in your own wording">${esc(o.quote)}</textarea></div>
+        <div class="field h"><label for="p-quoteSrc">Source</label><input id="p-quoteSrc" data-po="quoteSrc" value="${esc(o.quoteSrc)}" placeholder="e.g. Sahih al-Bukhari 6465"></div>
+        <div class="field h" style="justify-content:flex-end"><button class="btn small" type="button" id="p-quote-preset">Use “amalan berterusan” (Bukhari 6465)</button></div>
+      </div>
+      <label class="check" style="margin-top:10px"><input type="checkbox" data-pc="qr" ${o.qr ? "checked" : ""}>QR code to the registration link</label>
+      ${o.qr && !ev.regUrl ? `<p class="note">Add a registration link to the programme to show the QR code. <a href="#" data-open="${esc(ev.id)}">Edit details</a>.</p>` : ""}</div>` : ""}
       ${o.template === "photo" ? `<div class="opt"><h4>Background photo</h4><div class="quick"><label class="btn small" for="p-photo">${icon("image")}Choose photo</label><input id="p-photo" type="file" accept="image/*" hidden><button class="btn small ghost" type="button" id="p-photo-rm">Remove</button></div><p class="note">A photo of the venue, the trail or the speaker works well. It stays on this device.</p></div>` : ""}
       <div class="opt"><h4>Text on the poster</h4><div class="fgrid">
         <div class="field h"><label for="p-arabic">Arabic line at the top</label><select id="p-arabic" data-po="arabic"><option value="none" ${o.arabic === "none" ? "selected" : ""}>None</option><option value="bismillah" ${o.arabic === "bismillah" ? "selected" : ""}>Bismillah</option><option value="salam" ${o.arabic === "salam" ? "selected" : ""}>Assalamualaikum</option><option value="custom" ${o.arabic === "custom" ? "selected" : ""}>My own text</option></select></div>
@@ -1534,7 +1876,7 @@ function viewPoster() {
       </div>
       ${!state.settings.org && !state.settings.logo ? `<p class="note">Add your group's name and logo in <a href="#" data-settings>Settings</a> to show them on every poster.</p>` : ""}
       <p class="note">Title, date, time, venue, speaker, contact and registration link come from the programme. <a href="#" data-open="${esc(ev.id)}">Edit them</a>.</p></div>
-      <div class="opt"><h4>WhatsApp / Instagram caption</h4><div class="caption" id="p-caption">${esc(caption(ev))}</div></div>
+      <div class="opt"><h4>WhatsApp / Instagram caption</h4>${o.lang === "ms" ? `<div class="fgrid" style="margin-bottom:10px"><div class="field h"><label for="p-capIntro">Opening line</label><input id="p-capIntro" data-po="capIntro" value="${esc(o.capIntro)}" placeholder="${esc(ev.theme || "e.g. Ramadan semakin dekat, jom biasakan diri dengan amalan sunnah!")}"></div><div class="field h"><label for="p-capClose">Closing line</label><input id="p-capClose" data-po="capClose" value="${esc(o.capClose)}" placeholder="${esc(capClose(ev))}"></div></div>` : ""}<div class="caption" id="p-caption">${esc(caption(ev))}</div></div>
     </div>
   </div>`;
 }
@@ -1579,11 +1921,15 @@ document.addEventListener("click", async e => {
   if (t.id === "fab") return openEditor(newEvent(state.filter.type && state.tab === "events" ? state.filter.type : "talk"), null, { step: 0 });
   if (t.id === "settings-btn") return openSettings();
   if (t.id === "csv") return exportCSV();
+  if (t.dataset.report) return openReport(t.dataset.report);
+  if (t.id === "rep-all") { state.repAll = true; return render(); }
   const ev = state.events.find(x => x.id === state.posterId);
   if (state.tab === "poster" && ev) {
     if (t.dataset.tpl) return savePosterOpts(ev, { template: t.dataset.tpl });
     if (t.dataset.pal) return savePosterOpts(ev, { palette: t.dataset.pal });
     if (t.dataset.size) return savePosterOpts(ev, { size: t.dataset.size });
+    if (t.dataset.lang) return savePosterOpts(ev, { lang: t.dataset.lang });
+    if (t.id === "p-quote-preset") return savePosterOpts(ev, { quote: QUOTES[0].q, quoteSrc: QUOTES[0].src });
     if (t.id === "p-dl") { const b = await posterBlob(); download(b, `${slug(ev.title)}-poster.png`); return toast("Poster saved"); }
     if (t.id === "p-share") {
       const b = await posterBlob(), file = new File([b], `${slug(ev.title)}-poster.png`, { type: "image/png" });
@@ -1595,11 +1941,13 @@ document.addEventListener("click", async e => {
     if (t.id === "p-photo-rm") { await photoDB.del(ev.id); toast("Photo removed"); return mountStudio(); }
   }
 });
+document.addEventListener("toggle", e => { if (e.target.id === "todo") try { localStorage.setItem("dakwah-todo-open", e.target.open ? "1" : "0"); } catch (_) {} }, true);
 document.addEventListener("change", async e => {
   const t = e.target;
   if (t.dataset.tick) {
+    const li = t.closest("li"); if (li) li.classList.toggle("ticking", t.checked);
     const [eid, tid] = t.dataset.tick.split("|"); const ev = state.events.find(x => x.id === eid); if (!ev) return;
-    const task = ev.tasks.find(x => x.id === tid); if (task) { task.done = t.checked; ev.updatedAt = nowIso(); persist(); setTimeout(render, 350); }
+    const task = ev.tasks.find(x => x.id === tid); if (task) { task.done = t.checked; ev.updatedAt = nowIso(); persist(); clearTimeout(render._tick); render._tick = setTimeout(() => { const y = window.scrollY; render(); window.scrollTo(0, y); }, 650); }
     return;
   }
   if (t.id === "ry") { state.reportYear = +t.value; return render(); }
@@ -1620,7 +1968,7 @@ document.addEventListener("input", e => {
   const ev = state.events.find(x => x.id === state.posterId);
   if (state.tab === "poster" && ev && t.dataset.po && t.dataset.po !== "arabic") {
     ev.poster = { ...posterOpts(ev), [t.dataset.po]: t.value }; ev.updatedAt = nowIso();
-    clearTimeout(posterTyping); posterTyping = setTimeout(() => { persist(); mountStudio(); }, 250);
+    clearTimeout(posterTyping); posterTyping = setTimeout(() => { persist(); mountStudio(); const c = $("#p-caption"); if (c) c.textContent = caption(ev); }, 250);
   }
 });
 

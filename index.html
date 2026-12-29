@@ -371,6 +371,10 @@ details.todo[open] .chev { transform: rotate(-135deg); margin-bottom: -2px; }
 .todo-body { border-top: 1px solid var(--line); padding: 4px 16px 10px; }
 .tgroup { padding: 12px 0 6px; }
 .tgroup + .tgroup { border-top: 1px dashed var(--line); }
+.tgroup.cur { margin: 8px -10px 4px; padding: 12px 10px 6px; border-radius: 12px; background: color-mix(in srgb, var(--tc) 9%, transparent); border-top: 0; }
+.tgroup.cur + .tgroup { border-top: 0; }
+#tl-todo-wrap details.todo { margin-top: 12px; }
+.tl-tasks { font-weight: 700; } .tl-tasks.ok { color: var(--accent); }
 .tg-head { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
 .tg-head .dot { width: 10px; height: 10px; border-radius: 99px; background: var(--tc); flex-shrink: 0; }
 .tg-t { flex: 1; min-width: 0; }
@@ -712,18 +716,7 @@ function viewHome() {
       <div class="acts"><button class="btn primary" type="button" data-poster="${esc(next.id)}">${icon("image")}Make poster</button><button class="btn" type="button" data-open="${esc(next.id)}">${icon("edit")}Open</button><button class="btn" type="button" data-caption="${esc(next.id)}">${icon("copy")}Copy announcement</button></div>
     </section>`;
   }
-  // to-dos from programmes in the next 45 days, grouped by programme, folded away until opened
-  const groups = up.filter(e => daysUntil(e.date) <= 45).map(e => ({ e, open: (e.tasks || []).filter(t => !t.done) })).filter(g => g.open.length);
-  const total = groups.reduce((a, g) => a + g.open.length, 0);
-  let todoOpen = false; try { todoOpen = localStorage.getItem("dakwah-todo-open") === "1"; } catch (_) {}
-  h += `<details class="todo" id="todo" ${todoOpen && total ? "open" : ""}><summary>
-    <span class="todo-ic">${icon("check")}</span>
-    <span class="todo-h"><b>To do</b><span>${total ? `${groups.length} programme${groups.length === 1 ? "" : "s"} in the next 45 days` : "Nothing left for the coming weeks. Alhamdulillah."}</span></span>
-    <span class="todo-count ${total ? "" : "zero"}">${total}</span>${total ? `<span class="chev" aria-hidden="true"></span>` : ""}</summary>
-    ${total ? `<div class="todo-body">${groups.map(({ e, open }) => { const p = taskProg(e), dd = daysUntil(e.date); return `<div class="tgroup" style="--tc:${tcol(e)}">
-      <div class="tg-head"><i class="dot"></i><div class="tg-t"><b>${esc(e.title || "Untitled")}</b><span>${esc(fmtDateShort(e.date))} · ${p.done} of ${p.all} done</span></div><span class="due ${dd <= 3 ? "soon" : ""}">${esc(countdown(e.date))}</span><button class="btn small ghost" type="button" data-open="${esc(e.id)}">Open</button></div>
-      <ul class="tasks">${open.map(t => `<li><label><input type="checkbox" data-tick="${esc(e.id)}|${esc(t.id)}"><span>${esc(t.text)}</span></label></li>`).join("")}</ul></div>`; }).join("")}</div>` : ""}
-  </details>`;
+  h += todoBlock("todo", todoGroups());
   const rest = up.slice(next ? 1 : 0);
   h += `<h2 class="sec">Coming up <small>${up.length} programme${up.length === 1 ? "" : "s"}</small></h2>`;
   h += rest.length ? `<div class="evlist">${rest.map(evCard).join("")}</div>` : `<p class="muted">Nothing else scheduled yet.</p>`;
@@ -732,6 +725,29 @@ function viewHome() {
   h += `<h2 class="sec">Quick start</h2><div class="quick">${TYPE_KEYS.map(k => `<button class="btn small" type="button" data-new="${k}">${icon(TYPES[k].icon)}${esc(TYPES[k].label)}</button>`).join("")}</div>`;
   return h;
 }
+
+// open checklist items, grouped by programme: programmes in the next 45 days, plus one programme you pick
+function todoGroups(pin) {
+  const list = upcoming().filter(e => daysUntil(e.date) <= 45);
+  const p = pin && state.events.find(e => e.id === pin);
+  if (p && !list.includes(p)) list.unshift(p);
+  if (p) list.sort((x, y) => (y === p) - (x === p));
+  return list.map(e => ({ e, open: (e.tasks || []).filter(t => !t.done) })).filter(g => g.open.length || g.e === p);
+}
+function todoBlock(id, groups, cur) {
+  const total = groups.reduce((a, g) => a + g.open.length, 0), n = groups.filter(g => g.open.length).length;
+  let open = false; try { open = localStorage.getItem(`dakwah-${id}-open`) === "1"; } catch (_) {}
+  return `<details class="todo" id="${id}" ${open && (total || cur) ? "open" : ""}><summary>
+    <span class="todo-ic">${icon("check")}</span>
+    <span class="todo-h"><b>To do</b><span>${total ? `${n} programme${n === 1 ? "" : "s"} ${cur ? "with open tasks · selected one first" : "in the next 45 days"}` : "Nothing left for the coming weeks. Alhamdulillah."}</span></span>
+    <span class="todo-count ${total ? "" : "zero"}">${total}</span>${total || cur ? `<span class="chev" aria-hidden="true"></span>` : ""}</summary>
+    ${groups.length ? `<div class="todo-body">${groups.map(({ e, open }) => { const p = taskProg(e), dd = daysUntil(e.date); return `<div class="tgroup${e.id === cur ? " cur" : ""}" style="--tc:${tcol(e)}">
+      <div class="tg-head"><i class="dot"></i><div class="tg-t"><b>${esc(e.title || "Untitled")}</b><span>${esc(e.date ? fmtDateShort(e.date) : "No date")} · ${p.all ? `${p.done} of ${p.all} done` : "no checklist"}</span></div>${e.date ? `<span class="due ${dd >= 0 && dd <= 3 ? "soon" : ""}">${esc(countdown(e.date))}</span>` : ""}<button class="btn small ghost" type="button" data-open="${esc(e.id)}">Open</button></div>
+      ${open.length ? `<ul class="tasks">${open.map(t => `<li><label><input type="checkbox" data-tick="${esc(e.id)}|${esc(t.id)}"><span>${esc(t.text)}</span></label></li>`).join("")}</ul>` : `<p class="note" style="margin:2px 0 4px 20px">${p.all ? "All done. Alhamdulillah." : "No checklist yet. Open it to add tasks."}</p>`}</div>`; }).join("")}</div>` : ""}
+  </details>`;
+}
+const tlTodoHTML = () => todoBlock("tltodo", todoGroups(tl.focus), tl.focus);
+function paintTlTodo() { const w = $("#tl-todo-wrap"); if (!w) return; const d = $("#tltodo"), was = d && d.open; w.innerHTML = tlTodoHTML(); if (was) $("#tltodo").open = true; }
 
 function viewEvents() {
   const f = state.filter, q = f.q.trim().toLowerCase(), t = todayStr();
@@ -779,7 +795,7 @@ function tlItem(it) {
       <div class="tl-date">${esc(d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" }))}${e.start ? " · " + esc(fmtTime(e.start)) : ""}</div>
       <h4>${esc(e.title || "Untitled programme")}</h4>
       <div class="tl-meta">${icon(T.icon)}<span>${esc(typeLabel(e))}${e.venue ? " · " + esc(e.venue) : ""}</span></div>
-      <div class="tl-foot"><span class="chip st-${esc(e.status)}">${esc(STATUS[e.status] || e.status)}</span><span class="note">${isPast(e) ? "" : esc(countdown(e.date))}</span><button class="btn small" type="button" data-open="${esc(e.id)}">Open</button></div>
+      <div class="tl-foot"><span class="chip st-${esc(e.status)}">${esc(STATUS[e.status] || e.status)}</span><span class="note">${isPast(e) ? "" : esc(countdown(e.date))}${(() => { const p = taskProg(e); return p.all ? `${isPast(e) ? "" : " · "}<span class="tl-tasks${p.done === p.all ? " ok" : ""}">✓ ${p.done}/${p.all}</span>` : ""; })()}</span><button class="btn small" type="button" data-open="${esc(e.id)}">Open</button></div>
     </div></div>`;
 }
 function viewTimeline() {
@@ -795,6 +811,7 @@ function viewTimeline() {
         <div class="tl-track" id="tl-track"><div class="tl-line"></div>${timelineItems().map(tlItem).join("")}<div class="tl-runner" id="tl-runner" aria-hidden="true"></div></div>
       </div>
       <p class="note">Tap a date on the calendar to jump to it on the line. Drag or swipe the line to move through the year.</p>
+      <div id="tl-todo-wrap">${tlTodoHTML()}</div>
     </section>
     <aside class="card cal" id="cal">${calHTML()}</aside>
   </div>`;
@@ -851,14 +868,14 @@ function tlGo(id) {
   if (!ev || !item) return;
   tl.focus = id; tl.month = ev.date.slice(0, 7); tl.day = ev.date; redrawCal();
   $$(".tl-item.sel").forEach(x => x.classList.remove("sel"));
-  item.classList.add("sel"); item.classList.remove("hit");
+  item.classList.add("sel"); item.classList.remove("hit"); paintTlTodo();
   // on a phone the calendar sits under the line: bring the line back into view first
   const main = $("#tl-main"), r = main.getBoundingClientRect();
   if (r.top < 0 || r.top > innerHeight * .5) main.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "start" });
   travelTo(item.querySelector(".tl-dot"), false, () => { void item.offsetWidth; item.classList.add("hit"); clearTimeout(tlGo.t); tlGo.t = setTimeout(() => item.classList.remove("hit"), 2300); });
 }
 function tlToday() {
-  tl.focus = ""; tl.month = todayStr().slice(0, 7); tl.day = todayStr(); redrawCal();
+  tl.focus = ""; tl.month = todayStr().slice(0, 7); tl.day = todayStr(); redrawCal(); paintTlTodo();
   $$(".tl-item.sel").forEach(x => x.classList.remove("sel"));
   travelTo($("#tl-today"));
 }
@@ -2275,7 +2292,7 @@ document.addEventListener("click", async e => {
     if (t.id === "p-photo-rm") { await photoDB.del(ev.id); toast("Photo removed"); return mountStudio(); }
   }
 });
-document.addEventListener("toggle", e => { if (e.target.id === "todo") try { localStorage.setItem("dakwah-todo-open", e.target.open ? "1" : "0"); } catch (_) {} }, true);
+document.addEventListener("toggle", e => { if (e.target.id === "todo" || e.target.id === "tltodo") try { localStorage.setItem(`dakwah-${e.target.id}-open`, e.target.open ? "1" : "0"); } catch (_) {} }, true);
 document.addEventListener("change", async e => {
   const t = e.target;
   if (t.dataset.tick) {

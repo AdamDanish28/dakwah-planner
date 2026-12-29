@@ -1,5 +1,5 @@
 // Dakwah Planner service worker: lets the app open offline
-const CACHE = 'dakwah-shell-v4';
+const CACHE = 'dakwah-shell-v5';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'qrcode.js'];
 
 self.addEventListener('install', e => {

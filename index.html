@@ -62,7 +62,8 @@ header.top { position: sticky; top: 0; z-index: 20; background: color-mix(in srg
   .tabs button .ic { display: none; }
   .fab { padding: 12px 16px; }
 }
-@media (max-width: 380px) { #sync-text { display: none; } .tabs button { font-size: 12px; } }
+@media (max-width: 440px) { #sync-text { display: none; } .hrow { gap: 4px; } .tabs button { font-size: 12.5px; } }
+@media (max-width: 380px) { .tabs button { font-size: 11.5px; padding: 10px 2px; } }
 main { max-width: 1040px; margin: 0 auto; padding: 18px 16px; }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 9px 14px; cursor: pointer; white-space: nowrap; font-weight: 600; font-size: 14px; text-decoration: none; color: var(--ink); }
@@ -405,6 +406,71 @@ details.todo[open] .chev { transform: rotate(-135deg); margin-bottom: -2px; }
 .rp-photos .addph { width: 86px; height: 86px; border: 1.5px dashed var(--line); border-radius: 10px; display: grid; place-content: center; text-align: center; color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer; gap: 2px; }
 .rp-photos .addph .ic { margin: 0 auto; }
 
+/* idea bank */
+.bk-cat { display: flex; align-items: baseline; gap: 8px; margin: 22px 0 10px; }
+.bk-cat h2 { margin: 0; font-family: var(--f-display); font-size: 20px; }
+.bk-cat small { color: var(--muted); font-size: 13px; }
+.bk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 10px; }
+.bk { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 12px 10px 14px; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow); border-left: 4px solid var(--tc); }
+.bk.hid { opacity: .55; }
+.bk-top { display: flex; gap: 10px; align-items: flex-start; }
+.bk-top .grow { flex: 1; min-width: 0; }
+.bk-top b { display: block; font-size: 15px; line-height: 1.3; }
+.bk-top p { margin: 3px 0 0; font-size: 13.5px; color: var(--muted); line-height: 1.4; }
+.bk-ic { width: 32px; height: 32px; border-radius: 9px; display: grid; place-content: center; flex-shrink: 0; background: color-mix(in srgb, var(--tc) 16%, var(--surface)); color: var(--tc); }
+.bk-ic .ic { width: 17px; height: 17px; }
+.bk-star { border: 0; background: none; cursor: pointer; color: var(--muted); padding: 4px; border-radius: 8px; flex-shrink: 0; }
+.bk-star .ic { width: 19px; height: 19px; }
+.bk-star:hover { color: var(--gold); }
+.bk-star[aria-pressed="true"] { color: var(--gold); }
+.bk-star[aria-pressed="true"] .ic { fill: currentColor; }
+.bk-foot { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: auto; }
+.bk-foot .chip { font-weight: 600; font-size: 11.5px; }
+.bk-foot .spacer { flex: 1; }
+details.bk-add { margin-top: 12px; }
+details.bk-add > summary { cursor: pointer; font-weight: 700; }
+.bk-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+.bk-tools input[type=search], .bk-tools select { border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 9px 12px; min-width: 0; }
+.bk-tools input[type=search] { flex: 1 1 220px; }
+
+/* AI chat */
+.ai-btn { color: var(--accent); }
+@media (max-width: 560px) { .ai-btn span { display: none; } }
+.chat { position: fixed; z-index: 45; right: 16px; bottom: 16px; width: min(430px, calc(100vw - 32px)); height: min(680px, calc(100vh - 32px)); background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 20px 60px rgba(0,0,0,.35); display: flex; flex-direction: column; overflow: hidden; }
+@media (max-width: 560px) { .chat { left: 0; right: 0; bottom: 0; width: auto; height: 88vh; height: 88dvh; border-radius: 18px 18px 0 0; } }
+.chat-head { display: flex; align-items: center; gap: 8px; padding: 12px 12px 10px 16px; border-bottom: 1px solid var(--line); }
+.chat-head .grow { flex: 1; min-width: 0; }
+.chat-head b { display: block; font-family: var(--f-display); font-size: 18px; }
+.chat-head span { font-size: 12px; color: var(--muted); }
+.chat-head .x { margin-left: 0; }
+.chat-body { flex: 1; overflow-y: auto; padding: 14px 14px 6px; display: flex; flex-direction: column; gap: 10px; }
+.msg { max-width: 88%; padding: 9px 13px; border-radius: 14px; font-size: 14.5px; line-height: 1.5; overflow-wrap: anywhere; }
+.msg p { margin: 0 0 8px; } .msg p:last-child { margin: 0; }
+.msg ul { margin: 4px 0 8px; padding-left: 18px; } .msg li { margin-bottom: 3px; }
+.msg.me { align-self: flex-end; background: var(--accent); color: var(--accent-ink); border-bottom-right-radius: 4px; white-space: pre-wrap; }
+.msg.ai { align-self: flex-start; background: var(--sunk); border-bottom-left-radius: 4px; }
+.msg.err { align-self: stretch; max-width: none; background: color-mix(in srgb, var(--bad) 12%, var(--surface)); color: var(--bad); font-size: 13.5px; }
+.typing { align-self: flex-start; display: inline-flex; gap: 4px; padding: 12px 14px; background: var(--sunk); border-radius: 14px; }
+.typing i { width: 6px; height: 6px; border-radius: 99px; background: var(--muted); animation: blink 1.2s infinite; }
+.typing i:nth-child(2) { animation-delay: .2s; } .typing i:nth-child(3) { animation-delay: .4s; }
+@keyframes blink { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .typing i { animation: none; opacity: .6; } }
+.sugs { display: grid; gap: 8px; align-self: stretch; }
+.sug { border: 1px solid var(--line); border-left: 4px solid var(--tc); border-radius: 12px; padding: 10px 12px; background: var(--paper); }
+.sug b { display: block; font-size: 14.5px; }
+.sug .note { margin: 2px 0 0; }
+.sug .acts { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.chat-hello { color: var(--muted); font-size: 14px; }
+.chat-hello h3 { margin: 4px 0 6px; color: var(--ink); font-family: var(--f-display); font-size: 20px; }
+.starters { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.starters button { text-align: left; border: 1px solid var(--line); background: var(--paper); border-radius: 12px; padding: 9px 12px; cursor: pointer; font-size: 13.5px; color: var(--ink); }
+.starters button:hover { border-color: var(--accent); }
+.chat-foot { display: flex; gap: 8px; align-items: flex-end; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+.chat-foot textarea { flex: 1; resize: none; border: 1px solid var(--line); background: var(--paper); border-radius: 12px; padding: 10px 12px; font: inherit; font-size: 15px; max-height: 140px; min-height: 42px; }
+.chat-key { display: grid; gap: 10px; font-size: 14px; }
+.chat-key p { margin: 0; color: var(--muted); line-height: 1.5; }
+.chat-key input { border: 1px solid var(--line); background: var(--paper); border-radius: 10px; padding: 10px 12px; width: 100%; }
+
 /* report */
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
 .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; box-shadow: var(--shadow); }
@@ -436,6 +502,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
     <div class="hrow">
       <div class="brand"><img src="icon.svg" alt=""><div><b>Dakwah Planner</b><span id="org-line">Programmes &amp; posters</span></div></div>
       <div class="spacer"></div>
+      <button class="icon-btn ai-btn" id="ai-btn" type="button" aria-label="Ask AI"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg><span>Ask AI</span></button>
       <button class="icon-btn sync-btn" id="sync-btn" type="button" data-s="off"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/></svg><span id="sync-text">Connect sync</span></button>
       <button class="icon-btn" id="settings-btn" type="button" aria-label="Settings"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     </div>
@@ -447,6 +514,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
   <div id="view"></div>
 </main>
 <button class="btn primary fab" id="fab" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>New programme</button>
+<div id="chat-root"></div>
 <div id="modal-root"></div>
 <div id="toast" class="toast" role="status" hidden></div>
 
@@ -488,6 +556,8 @@ const ICONS = {
   copy: "M8 8h11v12H8zM5 16V4h11",
   edit: "M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4",
   plus: "M12 5v14M5 12h14",
+  bulb: "M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V17h5.2v-1.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z",
+  send: "M4 12 20 4l-4 16-4-7zM12 13l8-9",
   timeline: "M2 12h20M6 12V6.5M12 12v5.5M18 12V6.5M6 4.5h.01M12 19.5h.01M18 4.5h.01",
   left: "M15 5l-7 7 7 7",
   right: "M9 5l7 7-7 7",
@@ -556,6 +626,7 @@ const KEY = "dakwah-data-v1";
 const state = {
   events: [], deleted: {}, settings: { org: "", logo: "", currency: "RM", theme: "auto" }, settingsAt: "",
   tab: "home", filter: { q: "", type: "", when: "upcoming" }, posterId: "", reportYear: new Date().getFullYear(),
+  bank: { q: "", cat: "", aud: "", star: false, hidden: false },
 };
 function persistLocal() {
   try { localStorage.setItem(KEY, JSON.stringify({ events: state.events, deleted: state.deleted, settings: state.settings, settingsAt: state.settingsAt })); }
@@ -595,7 +666,7 @@ async function copyText(text, msg = "Copied") {
 function applyTheme() { document.documentElement.dataset.theme = state.settings.theme || "auto"; }
 
 /* ---------- render ---------- */
-const TABS = [["home", "home", "Overview"], ["timeline", "timeline", "Timeline"], ["events", "list", "Programmes"], ["poster", "image", "Posters"], ["report", "chart", "Report"]];
+const TABS = [["home", "home", "Overview"], ["timeline", "timeline", "Timeline"], ["events", "list", "Programmes"], ["bank", "bulb", "Bank"], ["poster", "image", "Posters"], ["report", "chart", "Report"]];
 function render() {
   applyTheme();
   $("#org-line").textContent = state.settings.org || "Programmes & posters";
@@ -605,6 +676,7 @@ function render() {
   if (state.tab === "home") v.innerHTML = viewHome();
   else if (state.tab === "timeline") { v.innerHTML = viewTimeline(); mountTimeline(); }
   else if (state.tab === "events") v.innerHTML = viewEvents();
+  else if (state.tab === "bank") v.innerHTML = viewBank();
   else if (state.tab === "poster") { v.innerHTML = viewPoster(); mountStudio(); }
   else v.innerHTML = viewReport();
 }
@@ -874,6 +946,257 @@ function exportCSV() {
 }
 function download(blob, name) { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
 
+/* ---------- idea bank ---------- */
+const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 50) || "programme";
+const BANK_SRC = `
+Education & SPM|Anak Borneo Merantau|Sharing pengalaman belajar di Semenanjung dan luar negara|Open to all|talk
+Education & SPM|Best Way to Start Your SPM|Study techniques, time management, straight A+ sharing|Form 4–5|talk
+Education & SPM|If I Were 17 Again|CEO, KOL and student sharing on life decisions and vision|Open to all|talk
+Education & SPM|SPM's Over, What's Next?|UPU, university pathways and career guidance|SPM leavers|talk
+Education & SPM|Misi Straight A+|Academic mentoring and study groups|SPM students|other
+Education & SPM|Study With Seniors|Group study and academic guidance|SPM students|other
+Education & SPM|Reality of University Life|Expectations vs reality of university|SPM leavers|talk
+Education & SPM|From School to University|Preparation for independent student life|SPM leavers|talk
+Scholarship (PETRONAS & YP)|Jalan ke Biasiswa|PETRONAS, YP, JPA and overseas scholars sharing|Open to all|talk
+Scholarship (PETRONAS & YP)|Scholarship Bootcamp|Resume, application and interview preparation|SPM leavers|other
+Scholarship (PETRONAS & YP)|Mock Scholarship Interview|Individual and group interview simulations|SPM leavers|other
+Scholarship (PETRONAS & YP)|Scholars' Day Out|Picnic, sports and networking among scholars|Scholars|sports
+Scholarship (PETRONAS & YP)|Kopi Bersama Scholars|Casual sharing about scholarship journeys|Uni students|talk
+Scholarship (PETRONAS & YP)|A Day in the Life of a Scholar|Sharing experiences, responsibilities and opportunities|Open to all|talk
+Scholarship (PETRONAS & YP)|Scholars Give Back|Scholars volunteering to mentor school students|Scholars & SPM|charity
+Scholarship (PETRONAS & YP)|Beyond the Scholarship|Career, leadership and personal development|Uni students|talk
+Scholarship (PETRONAS & YP)|Scholars Networking Night|Networking across different scholarship bodies|Scholars|other
+Sarawak & Borneo|Borneo Students' Day Out|Hiking, picnic, games and makan bersama|Matrics, foundation & degree|hiking
+Sarawak & Borneo|Sembang Anak Borneo|Casual gathering and sharing experiences|Uni students|talk
+Sarawak & Borneo|Borneo Food Gathering|Potluck featuring Sarawak and Sabah food|Open to all|other
+Sarawak & Borneo|Borneo Sports Day|Futsal, badminton, bowling or pickleball|Uni students|sports
+Sarawak & Borneo|Anak Sarawak di Perantauan|Sharing challenges of studying away from home|Open to all|talk
+Sarawak & Borneo|Borneo Fajr Run|Subuh berjemaah, running and breakfast|Uni students|sports
+Sarawak & Borneo|Borneo Explore KL|Group exploration around Kuala Lumpur|Uni students|other
+Sarawak & Borneo|Borneo Iftar Gathering|Breaking fast together|Uni students|iftar
+Sarawak & Borneo|Dari Borneo ke Menara Gading|University students sharing educational journeys|School & SPM leavers|talk
+Business & Entrepreneurship|Kopi & Bisnes|Casual business discussion and networking|Uni students|talk
+Business & Entrepreneurship|Student Founders Meetup|Student entrepreneurs sharing their businesses|Uni students|talk
+Business & Entrepreneurship|From RM0 to First Sale|Starting a business with minimal capital|Open to all|talk
+Business & Entrepreneurship|Build Your First BMC|Business Model Canvas workshop|Open to all|other
+Business & Entrepreneurship|Business, Barakah & Beyond|Islamic values in entrepreneurship|Open to all|talk
+Business & Entrepreneurship|AI for Entrepreneurs|Practical AI tools for running businesses|Open to all|talk
+Business & Entrepreneurship|CEO for a Day|Business simulation and team challenges|SPM & uni students|other
+Business & Entrepreneurship|Business Pitch Night|Pitch ideas and receive feedback|Uni students|other
+Business & Entrepreneurship|Behind the Business|Visit local businesses and meet founders|Uni students|other
+Business & Entrepreneurship|Student Entrepreneur Bazaar|Students showcase and sell their products|Uni students|other
+Business & Entrepreneurship|Business Failure Stories|Entrepreneurs share mistakes and lessons|Open to all|talk
+Business & Entrepreneurship|Content to Income|Personal branding and content creation|Open to all|talk
+UM & University Life|Inter-Uni Sports Day|Sports between different universities|Uni students|sports
+UM & University Life|Study & Supper|Group study followed by supper|UM students|other
+UM & University Life|Mahasiswa Bukan Sekadar CGPA|Leadership and personal development|Uni students|talk
+UM & University Life|Mahasiswa Turun Padang|Community service and volunteering|Uni students|charity
+UM & University Life|Campus Leadership Circle|Networking among student leaders|Uni students|other
+UM & University Life|Campus Amazing Race|Team challenges around campus|Uni students|sports
+UM & University Life|Surviving University|Academic, financial and social challenges|Uni students|talk
+UM & University Life|Hiking with Mahasiswa|Bukit Gasing, Bukit Kiara and other trails|Uni students|hiking
+UM & University Life|Bowling Night|Casual bowling competition|Uni students|sports
+UM & University Life|Student Potluck|Makan bersama and networking|Uni students|other
+UM & University Life|Skill Exchange Day|Students teach each other practical skills|Uni students|other
+UM & University Life|Tech & Coffee|Technology, AI and coding discussions|Uni students|talk
+Spiritual & Community|Fajr & Breakfast|Subuh berjemaah followed by breakfast|Uni students|other
+Spiritual & Community|Iftar Jama'i|Puasa sunat and breaking fast together|Open to all|iftar
+Spiritual & Community|Quran Hour|Quran reading and tasmik|Open to all|usrah
+Spiritual & Community|Ramadan Ready|Preparing spiritually for Ramadan|Open to all|talk
+Spiritual & Community|Mabit Mahasiswa|Overnight spiritual programme|Uni students|qiyam
+Spiritual & Community|Nature & Tadabbur|Hiking with Quranic reflections|Uni students|hiking
+Spiritual & Community|Sembang Sirah|Casual sharing of stories from sirah|Open to all|talk
+Spiritual & Community|Books & Brotherhood|Book reading and discussion|Uni students|usrah
+Spiritual & Community|Ramadan Amal Challenge|Community-based daily worship challenge|Open to all|other
+Spiritual & Community|Halaqah Open Day|Introduction to halaqah and its activities|Interested students|usrah`;
+const BANK = BANK_SRC.trim().split("\n").map(l => { const [cat, title, details, audience, type] = l.split("|"); return { id: "b-" + slug(title), cat, title, details, audience, type }; });
+const bankItems = () => [...BANK, ...(state.settings.bankCustom || [])];
+const bankCats = () => [...new Set(bankItems().map(x => x.cat))];
+const bankSet = k => new Set(state.settings[k] || []);
+function bankToggle(k, id) { const s = bankSet(k); s.has(id) ? s.delete(id) : s.add(id); state.settings[k] = [...s]; touchSettings(); }
+const plannedCount = it => state.events.filter(e => e.status !== "cancelled" && (e.title || "").trim().toLowerCase() === it.title.toLowerCase()).length;
+function bankFiltered() {
+  const f = state.bank, q = f.q.trim().toLowerCase(), star = bankSet("bankStar"), hid = bankSet("bankHide");
+  return bankItems().filter(x => (!f.cat || x.cat === f.cat) && (!f.aud || x.audience === f.aud) && (!f.star || star.has(x.id)) && (f.hidden || !hid.has(x.id))
+    && (!q || [x.title, x.details, x.audience, x.cat].join(" ").toLowerCase().includes(q)));
+}
+function viewBank() {
+  const f = state.bank, all = bankItems(), list = bankFiltered(), star = bankSet("bankStar"), hid = bankSet("bankHide");
+  const auds = [...new Set(all.map(x => x.audience))].sort();
+  const card = x => { const n = plannedCount(x), T = TYPES[x.type] || TYPES.other, custom = x.id.startsWith("c-"); return `<div class="bk ${hid.has(x.id) ? "hid" : ""}" style="--tc:${TYPE_COLOR[x.type] || TYPE_COLOR.other}">
+      <div class="bk-top"><span class="bk-ic">${icon(T.icon)}</span><div class="grow"><b>${esc(x.title)}</b><p>${esc(x.details)}</p></div>
+        <button class="bk-star" type="button" data-bstar="${esc(x.id)}" aria-pressed="${star.has(x.id)}" aria-label="${star.has(x.id) ? "Unstar" : "Star"} ${esc(x.title)}">${icon("star")}</button></div>
+      <div class="bk-foot"><span class="chip">${icon("people")}${esc(x.audience || "Anyone")}</span>${n ? `<span class="chip st-confirmed">Planned${n > 1 ? " ×" + n : ""}</span>` : ""}<span class="spacer"></span>
+        ${custom ? `<button class="btn small ghost" type="button" data-bdel="${esc(x.id)}">Delete</button>` : `<button class="btn small ghost" type="button" data-bhide="${esc(x.id)}">${hid.has(x.id) ? "Unhide" : "Hide"}</button>`}
+        <button class="btn small primary" type="button" data-bplan="${esc(x.id)}">${icon("plus")}Plan it</button></div></div>`; };
+  const cats = bankCats().filter(c => list.some(x => x.cat === c));
+  return `<div class="bk-tools"><input type="search" id="bq" placeholder="Search ${all.length} ideas" value="${esc(f.q)}" aria-label="Search ideas">
+      <select id="baud" aria-label="Audience"><option value="">Any audience</option>${auds.map(a => `<option ${a === f.aud ? "selected" : ""}>${esc(a)}</option>`).join("")}</select>
+      <div class="seg" role="group"><button type="button" data-bview="all" aria-pressed="${!f.star}">All</button><button type="button" data-bview="star" aria-pressed="${f.star}">★ Starred ${star.size ? star.size : ""}</button></div>
+      <label class="check"><input type="checkbox" id="bhidden" ${f.hidden ? "checked" : ""}>Show hidden${hid.size ? ` (${hid.size})` : ""}</label></div>
+    <div class="chips"><button type="button" data-bcat="" aria-pressed="${!f.cat}">All</button>${bankCats().map(c => `<button type="button" data-bcat="${esc(c)}" aria-pressed="${f.cat === c}">${esc(c)}</button>`).join("")}</div>
+    <div class="quick"><button class="btn small" type="button" id="bk-ask">${icon("bulb")}Ask AI to plan from ${list.length === all.length ? "the bank" : "these " + list.length}</button></div>
+    ${list.length ? cats.map(c => { const items = list.filter(x => x.cat === c); return `<div class="bk-cat"><h2>${esc(c)}</h2><small>${items.length}</small></div><div class="bk-grid">${items.map(card).join("")}</div>`; }).join("") : `<div class="card empty" style="margin-top:14px"><h3>No ideas match</h3><p class="muted">Try another category or clear the search.</p></div>`}
+    <details class="card bk-add"><summary>Add your own idea</summary><div class="fgrid" style="margin-top:12px">
+      <div class="field h"><label for="bn-title">Programme</label><input id="bn-title" placeholder="e.g. Futsal Ukhuwah"></div>
+      <div class="field h"><label for="bn-aud">Target audience</label><input id="bn-aud" list="bn-auds" placeholder="e.g. Uni students"><datalist id="bn-auds">${auds.map(a => `<option value="${esc(a)}">`).join("")}</datalist></div>
+      <div class="field"><label for="bn-det">Activity / details</label><input id="bn-det" placeholder="What happens"></div>
+      <div class="field h"><label for="bn-cat">Category</label><input id="bn-cat" list="bn-cats" value="${esc(f.cat || bankCats()[0])}"><datalist id="bn-cats">${bankCats().map(c => `<option value="${esc(c)}">`).join("")}</datalist></div>
+      <div class="field h"><label for="bn-type">Type</label><select id="bn-type">${TYPE_KEYS.map(k => `<option value="${k}">${esc(TYPES[k].label)}</option>`).join("")}</select></div>
+      <div class="field"><div class="quick"><button class="btn primary small" type="button" id="bn-add">${icon("plus")}Add to bank</button></div></div></div></details>`;
+}
+function planFromBank(id, extra = {}) {
+  const x = bankItems().find(b => b.id === id); if (!x) return;
+  const ev = newEvent(x.type); Object.assign(ev, { title: x.title, theme: x.details, audience: x.audience }, extra);
+  openEditor(ev, null, { step: 2 });
+}
+
+/* ---------- AI planning chat (Claude, with the user's own API key) ---------- */
+const AI_KEY = "dakwah-ai-key", AI_CHAT = "dakwah-ai-chat", AI_MODEL = "claude-opus-5-6";
+const ai = { open: false, busy: false, keyView: false, err: "", added: new Set(), msgs: [] };
+try { ai.msgs = JSON.parse(sessionStorage.getItem(AI_CHAT) || "[]"); } catch (_) {}
+const aiKey = () => { try { return localStorage.getItem(AI_KEY) || ""; } catch (_) { return ""; } };
+const aiSave = () => { try { sessionStorage.setItem(AI_CHAT, JSON.stringify(ai.msgs)); } catch (_) {} };
+const AI_TOOL = {
+  name: "suggest_programmes", strict: true,
+  description: "Show programme suggestions to the user as cards they can add to their planner with one tap. Call it whenever you recommend specific programmes to run.",
+  input_schema: { type: "object", additionalProperties: false, required: ["items"], properties: { items: { type: "array", items: { type: "object", additionalProperties: false,
+    required: ["title", "type", "date", "start", "theme", "audience", "note"], properties: {
+      title: { type: "string" }, type: { type: "string", enum: TYPE_KEYS },
+      date: { type: "string", description: "YYYY-MM-DD, or an empty string when no date was asked for" },
+      start: { type: "string", description: "HH:MM in 24-hour time, or an empty string" },
+      theme: { type: "string", description: "One line describing the programme" }, audience: { type: "string" },
+      note: { type: "string", description: "One short sentence on why it fits" } } } } } },
+};
+function aiSystem() {
+  const t = todayStr(), star = bankSet("bankStar"), hid = bankSet("bankHide");
+  const progs = sorted(state.events).map(e => `- ${e.date || "no date"}${e.start ? " " + e.start : ""} | ${e.title || "Untitled"} | ${typeLabel(e)} | ${STATUS[e.status] || e.status}${e.venue ? " | " + e.venue : ""}${e.audience ? " | for " + e.audience : ""}${(e.tasks || []).some(x => !x.done) ? ` | ${(e.tasks || []).filter(x => !x.done).length} tasks open` : ""}`).join("\n") || "(none yet)";
+  const bank = bankCats().map(c => `${c}:\n` + bankItems().filter(x => x.cat === c && !hid.has(x.id)).map(x => `- ${star.has(x.id) ? "★ " : ""}${x.title}: ${x.details} [${x.audience}] (type ${x.type})${plannedCount(x) ? " (already planned)" : ""}`).join("\n")).join("\n");
+  return `You are the planning assistant inside Dakwah Planner, an app a Malaysian university student uses to plan dakwah programmes for students: talks, hiking, iftar, usrah, qiyam, charity, sports and more.
+
+Help them choose ideas from their idea bank, spread programmes sensibly across the calendar (no clashes with what is already planned, a steady rhythm rather than everything in one week, and around exam weeks or breaks they mention), and think through audience, format and preparation.
+
+Reply in the language they write in. They often mix Bahasa Melayu and English, and so can you. Keep replies short and practical for a phone screen: a few short paragraphs or a short list, no headings or tables.
+
+When you recommend specific programmes, call suggest_programmes so they appear as cards with an Add button, and keep your text to a line or two around it. Give dates only when the user asks for a schedule or a time frame, and never a date before today. Prefer starred ideas when they fit. Use only facts from the data below or from the user: don't invent speakers, venues, prices, contacts or hadith references. Islamic dates such as Ramadan are estimates; say so when you rely on one.
+
+Today is ${t} (${toDate(t).toLocaleDateString("en-GB", { weekday: "long" })}).${state.settings.org ? `\nTheir group: ${state.settings.org}.` : ""}
+
+Their programmes:
+${progs}
+
+Their idea bank (★ = starred):
+${bank}`;
+}
+function mdLite(t) {
+  const li = /^\s*(?:[-*•]|\d+[.)])\s+/;
+  return String(t).trim().split(/\n{2,}/).map(p => {
+    const lines = p.split("\n"), fmt = x => esc(x).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s).,!?]|$)/g, "$1<b>$2</b>");
+    return lines.every(l => li.test(l)) ? `<ul>${lines.map(l => `<li>${fmt(l.replace(li, ""))}</li>`).join("")}</ul>` : `<p>${lines.map(fmt).join("<br>")}</p>`;
+  }).join("");
+}
+const AI_STARTERS = ["Pilih 4 program dari bank untuk Januari, satu setiap minggu", "Which ideas suit SPM leavers, and in what order should I run them?", "Help me plan the run-up to Ramadan from my bank", "What should I prepare this week for my next programme?"];
+function chatHTML() {
+  const key = aiKey();
+  let body;
+  if (!key || ai.keyView) {
+    body = `<div class="chat-key"><div class="chat-hello"><h3>Connect Claude</h3></div>
+      <p>The assistant runs on Claude with your own Anthropic API key. Create one in the Claude Console at platform.claude.com, under API keys. API use is billed to that Console account, separately from a claude.ai plan.</p>
+      <p>The key is kept only in this browser. It isn't synced and isn't put in backups.</p>
+      <p>Each message you send goes to Anthropic together with your programme list and idea bank, so the assistant can plan around them.</p>
+      <input id="ai-key" type="password" autocomplete="off" placeholder="sk-ant-…" value="" aria-label="Anthropic API key">
+      <div class="quick"><button class="btn primary small" type="button" id="ai-key-save">Save key</button>${key ? `<button class="btn small" type="button" id="ai-key-back">Back to chat</button><button class="btn small ghost" type="button" id="ai-key-rm">Remove key</button>` : ""}</div></div>`;
+  } else {
+    const parts = [];
+    ai.msgs.forEach((m, mi) => {
+      const blocks = typeof m.content === "string" ? [{ type: "text", text: m.content }] : m.content;
+      blocks.forEach((b, bi) => {
+        if (b.type === "text" && b.text.trim()) parts.push(`<div class="msg ${m.role === "user" ? "me" : "ai"}">${m.role === "user" ? esc(b.text) : mdLite(b.text)}</div>`);
+        if (b.type === "tool_use" && b.name === "suggest_programmes" && Array.isArray(b.input && b.input.items)) parts.push(`<div class="sugs">${b.input.items.map((x, xi) => { const k = `${mi}|${bi}|${xi}`, T = TYPES[x.type] || TYPES.other, done = ai.added.has(k);
+          return `<div class="sug" style="--tc:${TYPE_COLOR[x.type] || TYPE_COLOR.other}"><b>${esc(x.title)}</b><p class="note">${esc(T.label)}${x.date ? " · " + esc(fmtDateShort(x.date)) : ""}${x.start ? " · " + esc(fmtTime(x.start)) : ""}${x.audience ? " · " + esc(x.audience) : ""}</p>${x.theme ? `<p class="note">${esc(x.theme)}</p>` : ""}${x.note ? `<p class="note"><i>${esc(x.note)}</i></p>` : ""}
+            <div class="acts">${done ? `<span class="chip st-confirmed">${icon("check")}Added</span>` : `<button class="btn small primary" type="button" data-aiadd="${k}">${icon("plus")}${x.date ? "Add to timeline" : "Add as idea"}</button><button class="btn small" type="button" data-aiedit="${k}">Edit first</button>`}</div></div>`; }).join("")}</div>`);
+      });
+    });
+    if (!parts.length) body = `<div class="chat-hello"><h3>Assalamualaikum!</h3>Ask about your programmes or your idea bank. Suggestions come as cards you can add to your timeline in one tap.<div class="starters">${AI_STARTERS.map(q => `<button type="button" data-aistart="${esc(q)}">${esc(q)}</button>`).join("")}</div></div>`;
+    else body = parts.join("");
+    if (ai.busy) body += `<div class="typing" aria-label="Thinking"><i></i><i></i><i></i></div>`;
+    if (ai.err) body += `<div class="msg err">${esc(ai.err)}</div>`;
+  }
+  return `<div class="chat" role="dialog" aria-label="Planner AI"><div class="chat-head"><div class="grow"><b>Planner AI</b><span>Claude · plans from your programmes and bank</span></div>
+    ${key && !ai.keyView ? `${ai.msgs.length ? `<button class="btn small ghost" type="button" id="ai-new">New chat</button>` : ""}<button class="icon-btn" type="button" id="ai-keyset" aria-label="API key settings">${icon("link")}</button>` : ""}
+    <button class="x" type="button" id="ai-close" aria-label="Close">×</button></div>
+    <div class="chat-body" id="chat-body" aria-live="polite">${body}</div>
+    ${key && !ai.keyView ? `<div class="chat-foot"><textarea id="ai-in" rows="1" placeholder="Ask in BM or English…" aria-label="Message">${esc(ai.draft || "")}</textarea><button class="btn primary" type="button" id="ai-send" ${ai.busy ? "disabled" : ""} aria-label="Send">${icon("send")}</button></div>` : ""}</div>`;
+}
+function paintChat(focus) {
+  const root = $("#chat-root");
+  if (!ai.open) { root.innerHTML = ""; return; }
+  const inp = $("#ai-in"); if (inp) ai.draft = inp.value;
+  root.innerHTML = chatHTML();
+  const b = $("#chat-body"); if (b) b.scrollTop = b.scrollHeight;
+  const f = $("#ai-in") || $("#ai-key"); if (focus && f) f.focus();
+}
+function openChat(prefill) { ai.open = true; if (prefill != null) ai.draft = prefill; paintChat(true); const i = $("#ai-in"); if (i && prefill) i.setSelectionRange(i.value.length, i.value.length); }
+async function aiSend(text) {
+  text = text.trim(); if (!text || ai.busy) return;
+  const key = aiKey(); if (!key) return paintChat(true);
+  // answer any suggestion cards from the last reply, then the new question
+  const last = ai.msgs[ai.msgs.length - 1], content = [];
+  if (last && last.role === "assistant" && Array.isArray(last.content)) last.content.filter(b => b.type === "tool_use").forEach(b => content.push({ type: "tool_result", tool_use_id: b.id, content: "Shown to the user as cards with Add buttons." }));
+  content.push({ type: "text", text });
+  ai.msgs.push({ role: "user", content }); ai.busy = true; ai.err = ""; ai.draft = ""; const box = $("#ai-in"); if (box) box.value = ""; aiSave(); paintChat();
+  const undo = () => { ai.msgs.pop(); ai.draft = text; aiSave(); };
+  try {
+    const res = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2026-10-21", "anthropic-beta": "server-side-fallback-2026-07-01", "anthropic-dangerous-direct-browser-access": "true" },
+      body: JSON.stringify({ model: AI_MODEL, max_tokens: 16000, output_config: { effort: "low" }, fallbacks: "default", system: aiSystem(), tools: [AI_TOOL], messages: ai.msgs }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      undo();
+      const m = (data.error && data.error.message) || "";
+      ai.err = res.status === 401 ? "That API key wasn't accepted. Check it under the key button above." : res.status === 429 ? "Too many requests right now. Wait a minute and try again." : res.status >= 500 ? "Claude is busy or unavailable at the moment. Try again shortly." : `Couldn't get an answer (${res.status})${m ? ": " + m : ""}.`;
+    } else if (data.stop_reason === "refusal") {
+      undo(); ai.err = "Claude couldn't help with that one. Try asking another way.";
+    } else {
+      ai.msgs.push({ role: "assistant", content: data.content || [] });
+      if (data.stop_reason === "max_tokens") ai.err = "The answer was cut off. Ask it to continue.";
+    }
+  } catch (_) { undo(); ai.err = navigator.onLine === false ? "You're offline. Connect to the internet to use the assistant." : "Couldn't reach Claude. Check your connection and try again."; }
+  ai.busy = false; aiSave(); paintChat(true);
+}
+function aiItem(k) { const [mi, bi, xi] = k.split("|").map(Number); const b = ai.msgs[mi] && ai.msgs[mi].content[bi]; return b && b.input && b.input.items[xi]; }
+function aiEvent(x) {
+  const ev = newEvent(TYPES[x.type] ? x.type : "other");
+  const okDate = /^\d{4}-\d{2}-\d{2}$/.test(x.date) ? x.date : "", okTime = /^\d{2}:\d{2}$/.test(x.start) ? x.start : "";
+  return Object.assign(ev, { title: x.title, theme: x.theme || "", audience: x.audience || "", date: okDate, start: okTime, status: okDate ? "planning" : "idea" });
+}
+document.addEventListener("click", e => {
+  const t = e.target.closest("button"); if (!t) return;
+  if (t.id === "ai-btn") { ai.open ? (ai.open = false, paintChat()) : openChat(); return; }
+  if (!t.closest("#chat-root")) {
+    if (t.id === "bk-ask") { const f = state.bank, bits = [f.cat, f.aud && "for " + f.aud, f.star && "starred only", f.q && `matching "${f.q}"`].filter(Boolean); return openChat(`Help me choose and schedule programmes from my idea bank${bits.length ? " (" + bits.join(", ") + ")" : ""} for the next two months.`); }
+    return;
+  }
+  if (t.id === "ai-close") { ai.open = false; return paintChat(); }
+  if (t.id === "ai-send") return aiSend($("#ai-in").value);
+  if (t.dataset.aistart) return aiSend(t.dataset.aistart);
+  if (t.id === "ai-new") { ai.msgs = []; ai.err = ""; ai.added.clear(); aiSave(); return paintChat(true); }
+  if (t.id === "ai-keyset") { ai.keyView = true; return paintChat(true); }
+  if (t.id === "ai-key-back") { ai.keyView = false; return paintChat(true); }
+  if (t.id === "ai-key-rm") { try { localStorage.removeItem(AI_KEY); } catch (_) {} ai.keyView = false; toast("Key removed from this device"); return paintChat(true); }
+  if (t.id === "ai-key-save") { const v = $("#ai-key").value.trim(); if (!v) return $("#ai-key").focus(); try { localStorage.setItem(AI_KEY, v); } catch (_) {} ai.keyView = false; toast("Key saved on this device"); return paintChat(true); }
+  if (t.dataset.aiadd) { const x = aiItem(t.dataset.aiadd); if (!x) return; const ev = aiEvent(x); ev.title = ev.title.trim() || "Untitled programme"; state.events.push(ev); persist(); ai.added.add(t.dataset.aiadd); render(); paintChat(); return toast(ev.date ? `“${ev.title}” added to the timeline` : `“${ev.title}” added as an idea`); }
+  if (t.dataset.aiedit) { const x = aiItem(t.dataset.aiedit); if (!x) return; const ev = aiEvent(x); ai.lastEdit = { k: t.dataset.aiedit, id: ev.id }; return openEditor(ev, null, { step: ev.date ? 4 : 2 }); }
+});
+document.addEventListener("keydown", e => {
+  if (e.target.id === "ai-in" && e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); aiSend(e.target.value); }
+  else if (e.target.id === "ai-key" && e.key === "Enter") { e.preventDefault(); $("#ai-key-save").click(); }
+  else if (e.key === "Escape" && ai.open && !$("#modal-root").children.length) { ai.open = false; paintChat(); }
+});
+document.addEventListener("input", e => { if (e.target.id === "ai-in") { const a = e.target; a.style.height = "auto"; a.style.height = Math.min(a.scrollHeight, 140) + "px"; } });
+
 /* ---------- programme report writer ---------- */
 const REP_LISTS = [["penggerak", "Penggerak", "-"], ["pengintegrasi", "Pengintegrasi", "-"], ["mt", "Mt terlibat", "1."], ["madu", "Mad'u baru", "1."]];
 const REP_DOA = "Doakan moga Mt dapat dibina menjadi Dai'e yang muntijah.";
@@ -1049,7 +1372,6 @@ function icsFile(ev) {
     `DESCRIPTION:${e(caption(ev).replace(/\*/g, ""))}`, "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", "DESCRIPTION:Reminder", "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
   download(new Blob([body], { type: "text/calendar" }), `${slug(ev.title || "programme")}.ics`);
 }
-const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 50) || "programme";
 
 /* ---------- programme editor ----------
    New programmes open as a short guided flow (one question per step, tap instead of type).
@@ -1183,6 +1505,7 @@ function saveDraft(after) {
   const i = state.events.findIndex(e => e.id === draft.id);
   if (i >= 0) state.events[i] = draft; else state.events.push(draft);
   const saved = draft, wasNew = draftIsNew; persist(); closeEditor(); render(); toast(wasNew ? `“${saved.title}” added` : "Saved");
+  if (ai.lastEdit && ai.lastEdit.id === saved.id) { ai.added.add(ai.lastEdit.k); ai.lastEdit = null; paintChat(); }
   if (after) after(saved);
   return true;
 }
@@ -1922,6 +2245,17 @@ document.addEventListener("click", async e => {
   if (t.id === "settings-btn") return openSettings();
   if (t.id === "csv") return exportCSV();
   if (t.dataset.report) return openReport(t.dataset.report);
+  if (t.dataset.bstar) { bankToggle("bankStar", t.dataset.bstar); const y = window.scrollY; render(); return window.scrollTo(0, y); }
+  if (t.dataset.bhide) { bankToggle("bankHide", t.dataset.bhide); const y = window.scrollY; render(); window.scrollTo(0, y); return toast(bankSet("bankHide").has(t.dataset.bhide) ? "Hidden. Tick “Show hidden” to see it again." : "Back in the bank"); }
+  if (t.dataset.bdel) { state.settings.bankCustom = (state.settings.bankCustom || []).filter(x => x.id !== t.dataset.bdel); touchSettings(); return render(); }
+  if (t.dataset.bplan) return planFromBank(t.dataset.bplan);
+  if (t.dataset.bcat != null) { state.bank.cat = t.dataset.bcat; return render(); }
+  if (t.dataset.bview) { state.bank.star = t.dataset.bview === "star"; return render(); }
+  if (t.id === "bn-add") {
+    const title = $("#bn-title").value.trim(); if (!title) { $("#bn-title").focus(); return toast("Give the idea a name first"); }
+    const item = { id: "c-" + uid(), cat: $("#bn-cat").value.trim() || "My ideas", title, details: $("#bn-det").value.trim(), audience: $("#bn-aud").value.trim() || "Open to all", type: $("#bn-type").value };
+    state.settings.bankCustom = [...(state.settings.bankCustom || []), item]; touchSettings(); render(); return toast(`“${title}” added to the bank`);
+  }
   if (t.id === "rep-all") { state.repAll = true; return render(); }
   const ev = state.events.find(x => x.id === state.posterId);
   if (state.tab === "poster" && ev) {
@@ -1951,6 +2285,8 @@ document.addEventListener("change", async e => {
     return;
   }
   if (t.id === "ry") { state.reportYear = +t.value; return render(); }
+  if (t.id === "baud") { state.bank.aud = t.value; return render(); }
+  if (t.id === "bhidden") { state.bank.hidden = t.checked; return render(); }
   if (t.id === "p-ev") { state.posterId = t.value; return render(); }
   const ev = state.events.find(x => x.id === state.posterId);
   if (state.tab === "poster" && ev) {
@@ -1965,6 +2301,7 @@ document.addEventListener("change", async e => {
 document.addEventListener("input", e => {
   const t = e.target;
   if (t.id === "q") { state.filter.q = t.value; const pos = t.selectionStart; render(); const q = $("#q"); q.focus(); q.setSelectionRange(pos, pos); return; }
+  if (t.id === "bq") { state.bank.q = t.value; const pos = t.selectionStart; render(); const q = $("#bq"); q.focus(); q.setSelectionRange(pos, pos); return; }
   const ev = state.events.find(x => x.id === state.posterId);
   if (state.tab === "poster" && ev && t.dataset.po && t.dataset.po !== "arabic") {
     ev.poster = { ...posterOpts(ev), [t.dataset.po]: t.value }; ev.updatedAt = nowIso();
